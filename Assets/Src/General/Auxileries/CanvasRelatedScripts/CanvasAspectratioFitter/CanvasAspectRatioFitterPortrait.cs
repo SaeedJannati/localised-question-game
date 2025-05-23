@@ -1,5 +1,5 @@
 using System.Linq;
-using NaughtyAttributes;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace GreenTomato.General.Popups
@@ -8,7 +8,8 @@ namespace GreenTomato.General.Popups
     {
         #region Fields
 
-        [SerializeField, Expandable] AspectRatioData _criterionAspectRatio;
+        [SerializeField, InlineEditor(InlineEditorObjectFieldModes.Boxed)]
+        AspectRatioData _criterionAspectRatio;
 
         #endregion
 

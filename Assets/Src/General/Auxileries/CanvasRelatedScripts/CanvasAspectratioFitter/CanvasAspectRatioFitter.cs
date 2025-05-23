@@ -1,5 +1,5 @@
 using UnityEngine;
-using UnityEngine.UI;using Zenject;
+using UnityEngine.UI;
 
 namespace  GreenTomato.General.Popups
 {
