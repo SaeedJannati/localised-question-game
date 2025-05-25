@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+using GreenTomato.General.Editor;
 using GreenTomato.Localisation;
+using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
 
@@ -10,7 +12,7 @@ namespace Src.MainScene.UI
     {
         private TMP_Text _text;
         [SerializeField] private bool _setAutomatically = true;
-        [field: SerializeField] public string LocalisedString { get; private set; } = "";
+        [field: SerializeField,InspectorReadOnly] public string LocalisedString { get; private set; } = "";
 #if UNITY_EDITOR
         [Sirenix.OdinInspector.ValueDropdown(nameof(GetKeysDropdown))]
 #endif
