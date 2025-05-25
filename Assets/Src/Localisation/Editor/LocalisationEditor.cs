@@ -26,10 +26,10 @@ namespace GreenTomato.Localisation.Editor
         [Button(ButtonSizes.Large)]
         public void LoadFromJson()
         {
-            var path = $"Assets/Resources/localization_{languageCode}.json";
+            var path = $"Assets/Resources/Localisation/localisation_{languageCode}.json";
             if (!File.Exists(path))
             {
-                Debug.LogWarning($"Localization file not found: {path}");
+                Debug.LogWarning($"Localisation file not found: {path}");
                 return;
             }
 
@@ -41,13 +41,13 @@ namespace GreenTomato.Localisation.Editor
         public void SaveToJson()
         {
             var json = JsonConvert.SerializeObject(items, Formatting.Indented);
-            var path = $"Assets/Resources/localization_{languageCode}.json";
+            var path = $"Assets/Resources/Localisation/localisation_{languageCode}.json";
             File.WriteAllText(path, json);
             AssetDatabase.Refresh();
-            Debug.Log($"Localization saved to {path}");
+            Debug.Log($"Localisation saved to {path}");
         }
 
-        [MenuItem("Green Tomato/Localization Editor")]
+        [MenuItem("Green Tomato/Localisation Editor")]
         private static void OpenEditor()
         {
             var window = CreateInstance<LocalisationEditor>();

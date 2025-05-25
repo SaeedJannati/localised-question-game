@@ -14,7 +14,7 @@ namespace GreenTomato.Editor
     {
         public int languageId = 1;
 
-        // --- Package Section ---
+     
         [BoxGroup("Packages")] public string packages_packageId;
         [BoxGroup("Packages")] public PackageLocalisation packageLocalisation;
         [BoxGroup("Packages"), TableList(AlwaysExpanded = true)]
@@ -24,7 +24,7 @@ namespace GreenTomato.Editor
 
      
 
-        // --- Challenge Section ---
+      
         [BoxGroup("Challenges")] public string challenges_packageId;
         [BoxGroup("Challenges")] public string challenges_challengeId;
         [BoxGroup("Challenges")] public string challenges_likeFilter;
@@ -38,7 +38,7 @@ namespace GreenTomato.Editor
 
        
 
-        // --- Language Section ---
+   
         [BoxGroup("Languages"), TableList(AlwaysExpanded = true)]
         public List<Language> languages = new();
 

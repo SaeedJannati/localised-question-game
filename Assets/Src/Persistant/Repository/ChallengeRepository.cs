@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace Src.Persistant.Data
 {
-    public class ChallengeRepository
+    public class ChallengeRepository : IChallengeRepository
     {
         private readonly DataService _dataService;
         private readonly PackageRepository _packageRepository;

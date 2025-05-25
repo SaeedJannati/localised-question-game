@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace GreenTomato.Data
 {
-    public class PackageRepository
+    public class PackageRepository : IPackageRepository
     {
         private readonly DataService _dataService;
 
