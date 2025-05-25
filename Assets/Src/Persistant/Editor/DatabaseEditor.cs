@@ -211,7 +211,7 @@ namespace GreenTomato.Editor
 
         private void EnsureServices()
         {
-            _dataService ??= new DataService("mydatabase.db");
+            _dataService ??= new DataService();
             _packageRepository ??= new PackageRepository(_dataService);
             _challengeRepository ??= new ChallengeRepository(_dataService, _packageRepository);
         }

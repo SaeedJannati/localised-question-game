@@ -18,7 +18,7 @@ namespace Src.MainScene.UI
         [SerializeField] Image _backGroundImage;
         [SerializeField] Image _checkImage;
 #if UNITY_EDITOR
-        [Sirenix.OdinInspector.ValueDropdown(nameof(GetKeysDropdown))]
+        [ValueDropdown(nameof(GetKeysDropdown))]
 #endif
         [SerializeField]
         private string _noCardsChosenKey;

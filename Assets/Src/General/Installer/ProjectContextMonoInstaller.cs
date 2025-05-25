@@ -10,6 +10,7 @@ public class ProjectContextMonoInstaller : MonoInstaller
     public override void InstallBindings()
     {
         Container.BindInterfacesAndSelfTo<AddressableLoader>().AsSingle();
+        Container.BindInterfacesAndSelfTo<SceneLoader>().AsSingle();
         Container.Bind<DataService>().AsSingle();
         Container.Bind<IChallengeRepository>().To<ChallengeRepository>().AsSingle();
         Container.Bind<IPackageRepository>().To<PackageRepository>().AsSingle();

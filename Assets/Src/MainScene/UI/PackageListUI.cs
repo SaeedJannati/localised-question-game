@@ -16,8 +16,8 @@ namespace Src.MainScene.UI
         [SerializeField] private Transform _packageListParent;
         [SerializeField] private Transform _createNewPackageButton;
         [SerializeField] private List<PackageUI> _packageList;
-        [Inject] private PackageRepository _packageRepository;
-        [Inject] private LanguageRepository _languageRepository;
+        [Inject] private IPackageRepository _packageRepository;
+        [Inject] private ILanguageRepository _languageRepository;
         [Inject] private AddressableLoader _addressableLoader;
         [Inject] ICurrentSelectedCardsManager _currentSelectedCardsManager;
 

@@ -1,6 +1,8 @@
 ﻿using System.Linq;
 using GreenTomato.LocalConfig;
 using System.Collections.Generic;
+using GreenTomato.General;
+using Newtonsoft.Json;
 using UnityEngine;
 
 namespace GreenTomato.Localisation
@@ -14,6 +16,7 @@ namespace GreenTomato.Localisation
             var json = Resources.Load<TextAsset>($"Localisation/localisation_{langCode}");
             var wrapper = JsonUtility.FromJson<Wrapper>("{\"items\":" + json.text + "}");
             _dict = new Dictionary<string, string>();
+            GtLogger.Log(JsonConvert.SerializeObject(_dict, Formatting.Indented));
             foreach (var item in wrapper.items)
                 _dict[item.key] = item.value;
         }
@@ -21,9 +24,9 @@ namespace GreenTomato.Localisation
         public static string Get(string key) =>
             _dict != null && _dict.TryGetValue(key, out var val) ? val : $"{key}";
 
-        public static List<string> GetKeys()
+        public static List<string> GetKeys(bool reload=false)
         {
-            if (_dict is null || _dict.Count == 0)
+            if ( reload||_dict is null || _dict.Count == 0)
             {
                 var playerConfig = LocalConfigManager.LoadPlayerConfig();
                 var langCode = playerConfig?.ChosenLanguage ?? "en";

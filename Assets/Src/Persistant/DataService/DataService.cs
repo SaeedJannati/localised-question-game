@@ -14,8 +14,9 @@ public class DataService
 {
     public SQLiteConnection Connection { get; private set; }
 
-    public DataService(string DatabaseName)
+    public DataService()
     {
+        string DatabaseName="GreenTomato.db";
 #if UNITY_EDITOR
         var dbPath = string.Format(@"Assets/StreamingAssets/{0}", DatabaseName);
 #else
