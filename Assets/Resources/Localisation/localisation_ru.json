@@ -2,7 +2,7 @@
   { "key": "Package List", "value": "Список Пакетов" },
   { "key": "Package List ({0}/{1})", "value": "Список Пакетов ({0}/{1})" },
   { "key": "Create Package", "value": "Создать Пакет" },
-  { "key": "Needs more than {0} cards to start... or select a different package to play!", "value": "Нужно больше {0} карт для начала... или выберите другой пакет для игры!" },
+  { "key": "Needs more than 10 cards to start... or select a different package to play!", "value": "Нужно больше 10 карт для начала... или выберите другой пакет для игры!" },
   { "key": "{0} cards ({1} Active Cards)", "value": "{0} карт ({1} Активных Карт)" },
   { "key": "{0} cards", "value": "{0} карт" },
   { "key": "Play", "value": "Играть" },

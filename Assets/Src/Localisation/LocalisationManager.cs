@@ -19,7 +19,7 @@ namespace GreenTomato.Localisation
         }
 
         public static string Get(string key) =>
-            _dict != null && _dict.TryGetValue(key, out var val) ? val : $"#{key}#";
+            _dict != null && _dict.TryGetValue(key, out var val) ? val : $"{key}";
 
         public static List<string> GetKeys()
         {

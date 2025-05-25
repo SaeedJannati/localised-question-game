@@ -2,7 +2,7 @@
   { "key": "Package List", "value": "Package List" },
   { "key": "Package List ({0}/{1})", "value": "Package List ({0}/{1})" },
   { "key": "Create Package", "value": "Create Package" },
-  { "key": "Needs more than {0} cards to start... or select a different package to play!", "value": "Needs more than {0} cards to start... or select a different package to play!" },
+  { "key": "Needs more than 10 cards to start... or select a different package to play!", "value": "Needs more than 10 cards to start... or select a different package to play!" },
   { "key": "{0} cards ({1} Active Cards)", "value": "{0} cards ({1} Active Cards)" },
   { "key": "{0} cards", "value": "{0} cards" },
   { "key": "Play", "value": "Play" },

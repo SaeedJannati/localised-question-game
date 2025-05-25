@@ -89,6 +89,22 @@ namespace GreenTomato.Data
             }
             _dataService.Connection.InsertOrReplace(packageLocalisation);
         }
+
+        public int GetChallengeCount(string packageId)
+        {
+            if  (string.IsNullOrEmpty(packageId)) 
+            {
+                GtLogger.Log("Package ID is null or empty. Cannot get challenge count.", Color.red);
+                return 0;
+            }
+
+            return _dataService.Connection.ExecuteScalar<int>(@"SELECT COUNT(*) FROM Challenge WHERE PackageId = ?", packageId);
+        }
+
+        public bool IsValidName(string name)
+        {
+            return !_dataService.Connection.ExecuteScalar<bool>("SELECT EXISTS(SELECT 1 FROM Package WHERE Name = ?)", name);
+        }
     }
 }
 

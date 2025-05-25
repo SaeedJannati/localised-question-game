@@ -1,0 +1,109 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 468a46d0ae32c3544b7d98094e6448a9, type: 3}
+  m_Name: AddressableAssetSettings
+  m_EditorClassIdentifier: 
+  m_DefaultGroup: 3119cd6374f5b0b4fa77c1e04aaea124
+  m_currentHash:
+    serializedVersion: 2
+    Hash: 3b21ea5d7cb23625118be8fe0b311511
+  m_OptimizeCatalogSize: 0
+  m_BuildRemoteCatalog: 0
+  m_BundleLocalCatalog: 0
+  m_CatalogRequestsTimeout: 0
+  m_DisableCatalogUpdateOnStart: 0
+  m_IgnoreUnsupportedFilesInBuild: 0
+  m_UniqueBundleIds: 0
+  m_NonRecursiveBuilding: 1
+  m_CCDEnabled: 0
+  m_maxConcurrentWebRequests: 3
+  m_ContiguousBundles: 1
+  m_StripUnityVersionFromBundleBuild: 0
+  m_DisableVisibleSubAssetRepresentations: 0
+  m_ShaderBundleNaming: 0
+  m_ShaderBundleCustomNaming: 
+  m_MonoScriptBundleNaming: 0
+  m_CheckForContentUpdateRestrictionsOption: 0
+  m_MonoScriptBundleCustomNaming: 
+  m_RemoteCatalogBuildPath:
+    m_Id: 
+  m_RemoteCatalogLoadPath:
+    m_Id: 
+  m_ContentStateBuildPathProfileVariableName: 
+  m_CustomContentStateBuildPath: 
+  m_ContentStateBuildPath: 
+  m_BuildAddressablesWithPlayerBuild: 0
+  m_overridePlayerVersion: '[UnityEditor.PlayerSettings.bundleVersion]'
+  m_GroupAssets:
+  - {fileID: 11400000, guid: c3bda13abc884094a9479031a9bdbf70, type: 2}
+  - {fileID: 11400000, guid: d1e06134ceff865449125b5725b94f05, type: 2}
+  m_BuildSettings:
+    m_CompileScriptsInVirtualMode: 0
+    m_CleanupStreamingAssetsAfterBuilds: 1
+    m_LogResourceManagerExceptions: 1
+    m_BundleBuildPath: Temp/com.unity.addressables/AssetBundles
+  m_ProfileSettings:
+    m_Profiles:
+    - m_InheritedParent: 
+      m_Id: 63984737001c3ce429ba0e0b677d3975
+      m_ProfileName: Default
+      m_Values:
+      - m_Id: edfc0920c1eb91d43a44458da08fdc9c
+        m_Value: '[UnityEditor.EditorUserBuildSettings.activeBuildTarget]'
+      - m_Id: 2b3d2a90fdd5f7d4fa0c52c738fbc7bb
+        m_Value: '[UnityEngine.AddressableAssets.Addressables.BuildPath]/[BuildTarget]'
+      - m_Id: 688cdf944a3f9f14a9575127ee044974
+        m_Value: '{UnityEngine.AddressableAssets.Addressables.RuntimePath}/[BuildTarget]'
+      - m_Id: 307c76558a1a0ae469a1bf16089172ca
+        m_Value: ServerData/[BuildTarget]
+      - m_Id: 4002e1bb9d8ba9e4e88e197e752bd439
+        m_Value: http://[PrivateIpAddress]:[HostingServicePort]
+    m_ProfileEntryNames:
+    - m_Id: edfc0920c1eb91d43a44458da08fdc9c
+      m_Name: BuildTarget
+      m_InlineUsage: 0
+    - m_Id: 2b3d2a90fdd5f7d4fa0c52c738fbc7bb
+      m_Name: Local.BuildPath
+      m_InlineUsage: 0
+    - m_Id: 688cdf944a3f9f14a9575127ee044974
+      m_Name: Local.LoadPath
+      m_InlineUsage: 0
+    - m_Id: 307c76558a1a0ae469a1bf16089172ca
+      m_Name: Remote.BuildPath
+      m_InlineUsage: 0
+    - m_Id: 4002e1bb9d8ba9e4e88e197e752bd439
+      m_Name: Remote.LoadPath
+      m_InlineUsage: 0
+    m_ProfileVersion: 1
+  m_LabelTable:
+    m_LabelNames:
+    - default
+  m_SchemaTemplates: []
+  m_GroupTemplateObjects:
+  - {fileID: 11400000, guid: a20a423336a45274baa427dea0b4f033, type: 2}
+  m_InitializationObjects: []
+  m_CertificateHandlerType:
+    m_AssemblyName: 
+    m_ClassName: 
+  m_ActivePlayerDataBuilderIndex: 3
+  m_DataBuilders:
+  - {fileID: 11400000, guid: 0f0cb72b26bb2f3499febdc90d36abcb, type: 2}
+  - {fileID: 11400000, guid: 0ee454b7205236048a9984ca34ec5c71, type: 2}
+  - {fileID: 11400000, guid: 573c00f3c604416499369cf24d1c66f2, type: 2}
+  - {fileID: 11400000, guid: 1327c569bfb6d91448796c6256add217, type: 2}
+  m_ActiveProfileId: 63984737001c3ce429ba0e0b677d3975
+  m_HostingServicesManager:
+    m_HostingServiceInfos: []
+    m_Settings: {fileID: 11400000}
+    m_NextInstanceId: 0
+    m_RegisteredServiceTypeRefs: []
+    m_PingTimeoutInMilliseconds: 5000

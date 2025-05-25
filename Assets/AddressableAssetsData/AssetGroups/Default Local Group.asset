@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Default Local Group
+  m_EditorClassIdentifier: 
+  m_GroupName: Default Local Group
+  m_Data:
+    m_SerializedData: []
+  m_GUID: 3119cd6374f5b0b4fa77c1e04aaea124
+  m_SerializeEntries:
+  - m_GUID: 1400e81964fa8f04eb5ac3b0a5720952
+    m_Address: Assets/Arts/Atlas_Icons.spriteatlasv2
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3918d6bb0d89fe34998ee4f033be9ea1
+    m_Address: Assets/Arts/Atlas_MainMenu.spriteatlasv2
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bcc98b1eadae677428ae9d8e5ed694ce
+    m_Address: Assets/Prefabs/MainMenu/Image-Package.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: faa2994b0a4c0ba44a0ed80d1ba337c3, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 8234adb019fed8342820c91d0f03e2bb, type: 2}
+    - {fileID: 11400000, guid: db172f6befd2d5b449d236fc94f34d53, type: 2}

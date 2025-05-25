@@ -11,5 +11,7 @@ namespace GreenTomato.Data
         void DeletePackage(string id);
         bool PackageExists(string id);
         void UpsertLocalisedPackage(PackageLocalisation packageLocalisation);
+        int GetChallengeCount(string packageId);
+        bool IsValidName(string name);
     }
 }
