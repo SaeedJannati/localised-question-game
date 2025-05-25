@@ -6,6 +6,7 @@ using UnityEngine;
 
 namespace GreenTomato.Data
 {
+    [Serializable]
     public class Package
     {
         [PrimaryKey]

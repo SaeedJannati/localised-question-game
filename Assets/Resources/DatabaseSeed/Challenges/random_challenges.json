@@ -1,0 +1,404 @@
+{
+  "random_challenges": [
+    {
+      "english": "laugh at an inappropriate moment",
+      "russian": "засмеяться в неподходящий момент"
+    },
+    {
+      "english": "trip over nothing",
+      "russian": "споткнуться на ровном месте"
+    },
+    {
+      "english": "spend an entire day watching Netflix",
+      "russian": "провести целый день за просмотром Netflix"
+    },
+    {
+      "english": "get lost even with GPS",
+      "russian": "заблудиться даже с GPS"
+    },
+    {
+      "english": "buy something they don't need just because it's on sale",
+      "russian": "купить что-то ненужное только потому, что это со скидкой"
+    },
+    {
+      "english": "forget where they parked their car",
+      "russian": "забыть, где припарковал свою машину"
+    },
+    {
+      "english": "sing karaoke sober",
+      "russian": "петь караоке на трезвую голову"
+    },
+    {
+      "english": "fall asleep during a movie",
+      "russian": "заснуть во время фильма"
+    },
+    {
+      "english": "take 50 selfies before posting one",
+      "russian": "сделать 50 селфи перед публикацией одного"
+    },
+    {
+      "english": "dance in an elevator",
+      "russian": "танцевать в лифте"
+    },
+    {
+      "english": "laugh at their own jokes",
+      "russian": "смеяться над собственными шутками"
+    },
+    {
+      "english": "eat dessert before dinner",
+      "russian": "съесть десерт перед ужином"
+    },
+    {
+      "english": "spend hours looking at dog videos",
+      "russian": "провести часы за просмотром видео с собаками"
+    },
+    {
+      "english": "still use Internet Explorer",
+      "russian": "до сих пор использовать Internet Explorer"
+    },
+    {
+      "english": "lose their phone multiple times a day",
+      "russian": "терять телефон несколько раз в день"
+    },
+    {
+      "english": "talk to animals like they're humans",
+      "russian": "разговаривать с животными как с людьми"
+    },
+    {
+      "english": "cry during a commercial",
+      "russian": "плакать во время рекламы"
+    },
+    {
+      "english": "be late because they \"just needed five more minutes\" of sleep",
+      "russian": "опоздать, потому что им нужно было \"ещё пять минут\" сна"
+    },
+    {
+      "english": "quote memes in real life",
+      "russian": "цитировать мемы в реальной жизни"
+    },
+    {
+      "english": "accidentally send a text to the wrong person",
+      "russian": "случайно отправить сообщение не тому человеку"
+    },
+    {
+      "english": "eat spicy food and immediately regret it",
+      "russian": "съесть острую пищу и сразу пожалеть об этом"
+    },
+    {
+      "english": "try a weird food combination that actually works",
+      "russian": "попробовать странное сочетание продуктов, которое на самом деле работает"
+    },
+    {
+      "english": "secretly eat the last piece of cake",
+      "russian": "тайно съесть последний кусок торта"
+    },
+    {
+      "english": "survive solely on takeout food for a week",
+      "russian": "выжить целую неделю только на заказанной еде"
+    },
+    {
+      "english": "burn water while cooking",
+      "russian": "умудриться сжечь воду при готовке"
+    },
+    {
+      "english": "take pictures of their food before eating",
+      "russian": "фотографировать еду перед тем, как её съесть"
+    },
+    {
+      "english": "go grocery shopping while hungry and buy everything",
+      "russian": "пойти за продуктами голодным и купить всё подряд"
+    },
+    {
+      "english": "drink coffee right before bed",
+      "russian": "выпить кофе прямо перед сном"
+    },
+    {
+      "english": "order the most expensive item on the menu",
+      "russian": "заказать самое дорогое блюдо в меню"
+    },
+    {
+      "english": "pretend they've tried a food they haven't",
+      "russian": "притвориться, что пробовали еду, которую на самом деле не пробовали"
+    },
+    {
+      "english": "befriend strangers at a party",
+      "russian": "подружиться с незнакомцами на вечеринке"
+    },
+    {
+      "english": "ghost someone after a date",
+      "russian": "пропасть после свидания"
+    },
+    {
+      "english": "accidentally like someone's social media post from years ago",
+      "russian": "случайно лайкнуть чей-то пост в соцсетях, опубликованный много лет назад"
+    },
+    {
+      "english": "forget someone's name immediately after being introduced",
+      "russian": "забыть имя человека сразу после знакомства"
+    },
+    {
+      "english": "text their ex when drunk",
+      "russian": "написать бывшему/бывшей в пьяном виде"
+    },
+    {
+      "english": "invite themselves to an event",
+      "russian": "напроситься на мероприятие"
+    },
+    {
+      "english": "cancel plans last minute",
+      "russian": "отменить планы в последнюю минуту"
+    },
+    {
+      "english": "get into an argument with a customer service representative",
+      "russian": "поругаться с представителем службы поддержки клиентов"
+    },
+    {
+      "english": "friend request everyone they meet once",
+      "russian": "отправить запрос в друзья каждому, кого встретил хоть раз"
+    },
+    {
+      "english": "overshare personal information with strangers",
+      "russian": "делиться слишком личной информацией с незнакомцами"
+    },
+    {
+      "english": "get on the wrong train/plane/bus",
+      "russian": "сесть не в тот поезд/самолёт/автобус"
+    },
+    {
+      "english": "try an extreme sport",
+      "russian": "попробовать экстремальный вид спорта"
+    },
+    {
+      "english": "plan a spontaneous road trip",
+      "russian": "спонтанно спланировать путешествие на машине"
+    },
+    {
+      "english": "get food poisoning on vacation",
+      "russian": "отравиться едой во время отпуска"
+    },
+    {
+      "english": "pack way too much for a weekend trip",
+      "russian": "взять слишком много вещей для поездки на выходные"
+    },
+    {
+      "english": "lose their passport while traveling",
+      "russian": "потерять паспорт во время путешествия"
+    },
+    {
+      "english": "speak loudly in English expecting foreigners to understand",
+      "russian": "громко говорить по-английски, ожидая, что иностранцы поймут"
+    },
+    {
+      "english": "visit a tourist trap and love it",
+      "russian": "посетить туристическую ловушку и остаться в восторге"
+    },
+    {
+      "english": "miss a flight",
+      "russian": "опоздать на рейс"
+    },
+    {
+      "english": "befriend locals while traveling",
+      "russian": "подружиться с местными жителями во время путешествия"
+    },
+    {
+      "english": "pull an all-nighter to finish an assignment",
+      "russian": "не спать всю ночь, чтобы закончить задание"
+    },
+    {
+      "english": "accidentally reply-all to a company email",
+      "russian": "случайно ответить всем на корпоративное письмо"
+    },
+    {
+      "english": "slack off but still get good grades/results",
+      "russian": "бездельничать, но всё равно получать хорошие оценки/результаты"
+    },
+    {
+      "english": "call in sick to work when they're not actually sick",
+      "russian": "взять больничный, когда на самом деле не болен"
+    },
+    {
+      "english": "fall asleep during a meeting/lecture",
+      "russian": "заснуть во время совещания/лекции"
+    },
+    {
+      "english": "forget an important deadline",
+      "russian": "забыть о важном дедлайне"
+    },
+    {
+      "english": "bring donuts/snacks for everyone",
+      "russian": "принести пончики/закуски для всех"
+    },
+    {
+      "english": "get caught using their phone under the desk",
+      "russian": "быть пойманным за использованием телефона под столом"
+    },
+    {
+      "english": "correct the teacher/boss",
+      "russian": "поправить учителя/начальника"
+    },
+    {
+      "english": "have a side hustle no one knows about",
+      "russian": "иметь подработку, о которой никто не знает"
+    },
+    {
+      "english": "check their phone first thing in the morning",
+      "russian": "проверять телефон первым делом с утра"
+    },
+    {
+      "english": "impulse buy something expensive",
+      "russian": "импульсивно купить что-то дорогое"
+    },
+    {
+      "english": "procrastinate until the last minute",
+      "russian": "откладывать всё до последней минуты"
+    },
+    {
+      "english": "forget what they were saying mid-sentence",
+      "russian": "забыть, о чём говорили, посреди предложения"
+    },
+    {
+      "english": "have the strangest phobia",
+      "russian": "иметь самую странную фобию"
+    },
+    {
+      "english": "wear mismatched socks",
+      "russian": "носить разные носки"
+    },
+    {
+      "english": "leave their dirty dishes \"to soak\" for days",
+      "russian": "оставлять грязную посуду \"отмокать\" на несколько дней"
+    },
+    {
+      "english": "organize their bookshelf by color",
+      "russian": "организовать книжную полку по цвету"
+    },
+    {
+      "english": "binge-watch an entire series in one weekend",
+      "russian": "посмотреть целый сериал за один выходной"
+    },
+    {
+      "english": "start a project and never finish it",
+      "russian": "начать проект и никогда его не закончить"
+    },
+    {
+      "english": "become famous",
+      "russian": "стать знаменитым"
+    },
+    {
+      "english": "move to another country",
+      "russian": "переехать в другую страну"
+    },
+    {
+      "english": "become a CEO",
+      "russian": "стать генеральным директором"
+    },
+    {
+      "english": "have the most kids",
+      "russian": "иметь больше всего детей"
+    },
+    {
+      "english": "retire early",
+      "russian": "выйти на пенсию раньше срока"
+    },
+    {
+      "english": "write a book someday",
+      "russian": "когда-нибудь написать книгу"
+    },
+    {
+      "english": "start their own business",
+      "russian": "открыть собственный бизнес"
+    },
+    {
+      "english": "win the lottery and lose it all",
+      "russian": "выиграть в лотерею и всё потерять"
+    },
+    {
+      "english": "become a social media influencer",
+      "russian": "стать инфлюенсером в социальных сетях"
+    },
+    {
+      "english": "live to 100",
+      "russian": "дожить до 100 лет"
+    },
+    {
+      "english": "tell a lie and get caught immediately",
+      "russian": "соврать и сразу быть пойманным"
+    },
+    {
+      "english": "get a tattoo on a whim",
+      "russian": "спонтанно сделать татуировку"
+    },
+    {
+      "english": "break a bone doing something stupid",
+      "russian": "сломать кость, делая что-то глупое"
+    },
+    {
+      "english": "get into a heated argument over something trivial",
+      "russian": "ввязаться в горячий спор из-за чего-то незначительного"
+    },
+    {
+      "english": "buy something expensive without checking their bank account first",
+      "russian": "купить что-то дорогое, не проверив сначала свой банковский счёт"
+    },
+    {
+      "english": "mix up important dates",
+      "russian": "перепутать важные даты"
+    },
+    {
+      "english": "drive through a yellow light that's about to turn red",
+      "russian": "проехать на жёлтый свет, который вот-вот станет красным"
+    },
+    {
+      "english": "speak without thinking",
+      "russian": "говорить, не подумав"
+    },
+    {
+      "english": "lose their wallet",
+      "russian": "потерять кошелёк"
+    },
+    {
+      "english": "fall for a scam email",
+      "russian": "повестись на фишинговое письмо"
+    },
+    {
+      "english": "know all the words to an obscure song",
+      "russian": "знать все слова малоизвестной песни"
+    },
+    {
+      "english": "spoil a movie/TV show for everyone else",
+      "russian": "спойлерить фильм/сериал для всех остальных"
+    },
+    {
+      "english": "have a celebrity crush they talk about too much",
+      "russian": "иметь увлечение знаменитостью, о которой они слишком много говорят"
+    },
+    {
+      "english": "wait in line overnight for a concert ticket",
+      "russian": "простоять в очереди всю ночь за билетом на концерт"
+    },
+    {
+      "english": "go viral for something embarrassing",
+      "russian": "стать вирусным из-за чего-то неловкого"
+    },
+    {
+      "english": "correct someone about a movie/book fact",
+      "russian": "поправить кого-то насчёт факта из фильма/книги"
+    },
+    {
+      "english": "abandon a TV show mid-season",
+      "russian": "бросить смотреть сериал посреди сезона"
+    },
+    {
+      "english": "be a secret fan of a guilty pleasure show",
+      "russian": "быть тайным фанатом шоу, которое стыдно смотреть"
+    },
+    {
+      "english": "quote a movie no one else has seen",
+      "russian": "цитировать фильм, который никто другой не видел"
+    },
+    {
+      "english": "start a dance trend",
+      "russian": "начать танцевальный тренд"
+    }
+  ]
+}

@@ -1,7 +1,9 @@
-﻿using SQLite4Unity3d;
+﻿using System;
+using SQLite4Unity3d;
 
 namespace GreenTomato.Data
 {
+    [Serializable]
     public class PackageLocalisation
     {
         [PrimaryKey,AutoIncrement]

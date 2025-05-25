@@ -1,13 +1,15 @@
-﻿using SQLite4Unity3d;
+﻿using System;
+using SQLite4Unity3d;
+using UnityEngine;
 
 namespace GreenTomato.Data
 {
+    [Serializable]
     public class Language
     {
-        [PrimaryKey]
-        public int Id { get; set; }
+        [field:SerializeField]    public int Id { get; set; }
 
-        [MaxLength(2)] public string ShortName { get; set; }
-        [MaxLength(30)] public string Name { get; set; }
+        [field:SerializeField] public string ShortName { get; set; }
+        [field:SerializeField] public string Name { get; set; }
     }
 }

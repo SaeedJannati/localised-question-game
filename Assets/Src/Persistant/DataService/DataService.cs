@@ -5,15 +5,18 @@ using System.Collections;
 using System.IO;
 #endif
 using System.Collections.Generic;
+using GreenTomato.Data;
+using GreenTomato.General;
+using Newtonsoft.Json;
 
-public class DataService  {
+public class DataService
+{
+    public SQLiteConnection Connection { get; private set; }
 
-	private SQLiteConnection _connection;
-
-	public DataService(string DatabaseName){
-
+    public DataService(string DatabaseName)
+    {
 #if UNITY_EDITOR
-            var dbPath = string.Format(@"Assets/StreamingAssets/{0}", DatabaseName);
+        var dbPath = string.Format(@"Assets/StreamingAssets/{0}", DatabaseName);
 #else
         // check if file exists in Application.persistentDataPath
         var filepath = string.Format("{0}/{1}", Application.persistentDataPath, DatabaseName);
@@ -25,30 +28,36 @@ public class DataService  {
             // open StreamingAssets directory and load the db ->
 
 #if UNITY_ANDROID 
-            var loadDb = new WWW("jar:file://" + Application.dataPath + "!/assets/" + DatabaseName);  // this is the path to your StreamingAssets in android
+            var loadDb =
+ new WWW("jar:file://" + Application.dataPath + "!/assets/" + DatabaseName);  // this is the path to your StreamingAssets in android
             while (!loadDb.isDone) { }  // CAREFUL here, for safety reasons you shouldn't let this while loop unattended, place a timer and error check
             // then save to Application.persistentDataPath
             File.WriteAllBytes(filepath, loadDb.bytes);
 #elif UNITY_IOS
-                 var loadDb = Application.dataPath + "/Raw/" + DatabaseName;  // this is the path to your StreamingAssets in iOS
+                 var loadDb =
+ Application.dataPath + "/Raw/" + DatabaseName;  // this is the path to your StreamingAssets in iOS
                 // then save to Application.persistentDataPath
                 File.Copy(loadDb, filepath);
 #elif UNITY_WP8
-                var loadDb = Application.dataPath + "/StreamingAssets/" + DatabaseName;  // this is the path to your StreamingAssets in iOS
+                var loadDb =
+ Application.dataPath + "/StreamingAssets/" + DatabaseName;  // this is the path to your StreamingAssets in iOS
                 // then save to Application.persistentDataPath
                 File.Copy(loadDb, filepath);
 
 #elif UNITY_WINRT
-		var loadDb = Application.dataPath + "/StreamingAssets/" + DatabaseName;  // this is the path to your StreamingAssets in iOS
+		var loadDb =
+ Application.dataPath + "/StreamingAssets/" + DatabaseName;  // this is the path to your StreamingAssets in iOS
 		// then save to Application.persistentDataPath
 		File.Copy(loadDb, filepath);
 		
 #elif UNITY_STANDALONE_OSX
-		var loadDb = Application.dataPath + "/Resources/Data/StreamingAssets/" + DatabaseName;  // this is the path to your StreamingAssets in iOS
+		var loadDb =
+ Application.dataPath + "/Resources/Data/StreamingAssets/" + DatabaseName;  // this is the path to your StreamingAssets in iOS
 		// then save to Application.persistentDataPath
 		File.Copy(loadDb, filepath);
 #else
-	var loadDb = Application.dataPath + "/StreamingAssets/" + DatabaseName;  // this is the path to your StreamingAssets in iOS
+	var loadDb =
+ Application.dataPath + "/StreamingAssets/" + DatabaseName;  // this is the path to your StreamingAssets in iOS
 	// then save to Application.persistentDataPath
 	File.Copy(loadDb, filepath);
 
@@ -59,20 +68,131 @@ public class DataService  {
 
         var dbPath = filepath;
 #endif
-            _connection = new SQLiteConnection(dbPath, SQLiteOpenFlags.ReadWrite | SQLiteOpenFlags.Create);
-        Debug.Log("Final PATH: " + dbPath);     
-
-	}
-
-	public void CreateDB(){
-		
-
-		
-	}
+        Connection = new SQLiteConnection(dbPath, SQLiteOpenFlags.ReadWrite | SQLiteOpenFlags.Create);
+        Debug.Log("Final PATH: " + dbPath);
+        CreateDB();
+        SeedDataBase();
+    }
 
 
+    public void CreateDB()
+    {
+        Connection.Execute("PRAGMA foreign_keys = ON;");
 
-	
+
+        Connection.Execute(@"
+        CREATE TABLE IF NOT EXISTS Package (
+            Id TEXT PRIMARY KEY,
+            Name TEXT
+        );
+    ");
+        Connection.Execute(@"
+CREATE TABLE IF NOT EXISTS       Language (
+            Id INTEGER PRIMARY KEY AUTOINCREMENT,
+            ShortName TEXT NOT NULL UNIQUE,
+            Name TEXT NOT NULL
+        );    
+");
 
 
+        Connection.Execute(@"
+        CREATE TABLE IF NOT EXISTS Challenge (
+            Id TEXT PRIMARY KEY,
+            PackageId TEXT,
+            Name TEXT,
+            FOREIGN KEY(PackageId) REFERENCES Package(Id) ON DELETE CASCADE
+        );
+    ");
+
+
+        Connection.Execute(@"
+        CREATE TABLE IF NOT EXISTS ChallengeLocalisation (
+            Id INTEGER PRIMARY KEY AUTOINCREMENT,
+            ChallengeId TEXT,
+            LanguageId INTEGER,
+            LocalisedName TEXT,
+            LocalisedDescription TEXT,
+            FOREIGN KEY(ChallengeId) REFERENCES Challenge(Id) ON DELETE CASCADE,
+            FoREIGN KEY(LanguageId) REFERENCES Language(Id) ON DELETE CASCADE
+        );
+    ");
+        Connection.Execute(@"
+        CREATE TABLE IF NOT EXISTS PackageLocalisation (
+            Id INTEGER PRIMARY KEY AUTOINCREMENT,
+            PackageId TEXT,
+            LanguageId INTEGER,
+            LocalisedName TEXT,
+            LocalisedDescription TEXT,
+            FOREIGN KEY(PackageId) REFERENCES Package(Id) ON DELETE CASCADE,
+            FOREIGN KEY(LanguageId) REFERENCES Language(Id) ON DELETE CASCADE
+        );");
+    }
+
+    private void SeedDataBase()
+    {
+        SeedLanguages();
+        SeedPackages();
+        SeedChallenges();
+    }
+
+    private void SeedLanguages()
+    {
+        var languagesCount = Connection.Table<Language>().Count();
+        if (languagesCount > 0)
+            return;
+        var languages = new List<Language>
+        {
+            new Language { Id = 1, ShortName = "en", Name = "English" },
+            new Language { Id = 2, ShortName = "ru", Name = "Russian" },
+        };
+        Connection.InsertAll(languages);
+    }
+
+    private void SeedPackages()
+    {
+        var packagesCount = Connection.Table<Package>().Count();
+        if (packagesCount > 0)
+            return;
+        var package = new Package() { Name = "Random Package" };
+        Connection.Insert(package);
+    }
+
+    private void SeedChallenges()
+    {
+        var challengesCount = Connection.Table<Challenge>().Count();
+        if (challengesCount > 0)
+            return;
+        var challengesResource = Resources.Load("DatabaseSeed/Challenges/random_challenges");
+        var textAsset = challengesResource as TextAsset;
+        var challengesData = JsonConvert.DeserializeObject<ChallengeSeedData>(textAsset.text);
+        GtLogger.Log(challengesData.RandomChallenges.Length);
+        var randomPackage = Connection.Table<Package>().Where(p => p.Name == "Random Package")
+            .FirstOrDefault();
+        GtLogger.Log("Random Package ID: " + randomPackage);
+        List<ChallengeLocalisation> challengeLocalisations = new List<ChallengeLocalisation>();
+        for (int i = 0, e = challengesData.RandomChallenges.Length; i < e; i++)
+        {
+            var challengeEntity = new Challenge
+            {
+                PackageId = randomPackage.Id,
+                Name = $"Random Challenge {i}",
+            };
+            Connection.Insert(challengeEntity);
+            challengeLocalisations.Add(new ChallengeLocalisation
+            {
+                ChallengeId = challengeEntity.Id,
+                LanguageId = 1, // English
+                LocalisedName = challengeEntity.Name,
+                LocalisedDescription = challengesData.RandomChallenges[i].English
+            });
+            challengeLocalisations.Add(new ChallengeLocalisation
+            {
+                ChallengeId = challengeEntity.Id,
+                LanguageId = 2, // Russian
+                LocalisedName = challengeEntity.Name,
+                LocalisedDescription = challengesData.RandomChallenges[i].Russian
+            });
+        }
+        Connection.InsertAll(challengeLocalisations);
+    }
 }
