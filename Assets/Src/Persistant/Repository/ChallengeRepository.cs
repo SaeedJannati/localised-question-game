@@ -103,6 +103,10 @@ namespace Src.Persistant.Data
             const string sql = @"DELETE FROM Challenge WHERE Id = ?;";
             _dataService.Connection.Execute(sql, challengeId);
         }
+        public void UpsertLocalisedChallenge(ChallengeLocalisation challengeLocalisation)
+        {
+            _dataService.Connection.InsertOrReplace(challengeLocalisation);
+        }
     }
 }
 

@@ -15,25 +15,28 @@ namespace GreenTomato.Editor
         public int languageId = 1;
 
         // --- Package Section ---
+        [BoxGroup("Packages")] public string packages_packageId;
+        [BoxGroup("Packages")] public PackageLocalisation packageLocalisation;
         [BoxGroup("Packages"), TableList(AlwaysExpanded = true)]
         public List<Package> packages = new();
 
         [BoxGroup("Packages")] public List<PackageDto> retrievedPackages = new();
 
-        [BoxGroup("Packages")] public string packages_packageId;
+     
 
         // --- Challenge Section ---
-        [BoxGroup("Challenges"), TableList(AlwaysExpanded = true)]
-        public List<Challenge> challenges = new();
-
-        [BoxGroup("Challenges"), TableList(AlwaysExpanded = true)]
-        public List<ChallengeDto> retrievedChallenges = new();
-
         [BoxGroup("Challenges")] public string challenges_packageId;
         [BoxGroup("Challenges")] public string challenges_challengeId;
         [BoxGroup("Challenges")] public string challenges_likeFilter;
-
+        [BoxGroup("Challenges")]
+        public ChallengeLocalisation challengeLocalisation;
         [BoxGroup("Challenges"), Range(5, 10)] public int challenges_randomChallengeCount = 5;
+        [BoxGroup("Challenges"), TableList(AlwaysExpanded = true)]
+        public List<Challenge> challenges = new();
+        [BoxGroup("Challenges"), TableList(AlwaysExpanded = true)]
+        public List<ChallengeDto> retrievedChallenges = new();
+
+       
 
         // --- Language Section ---
         [BoxGroup("Languages"), TableList(AlwaysExpanded = true)]
@@ -78,9 +81,14 @@ namespace GreenTomato.Editor
         public void DeletePackageViaId()
         {
             EnsureServices();
-            _packageRepository.DeletePackage(packages.FirstOrDefault()?.Id);
+            _packageRepository.DeletePackage(packages_packageId);
         }
-
+        [BoxGroup("Packages"), Button(ButtonSizes.Large)]
+        public void AddPackageLocalisation()
+        {
+            EnsureServices();
+            _packageRepository.UpsertLocalisedPackage(packageLocalisation);
+        }
         #endregion
 
 
@@ -134,19 +142,28 @@ namespace GreenTomato.Editor
         [BoxGroup("Challenges"), Button(ButtonSizes.Large)]
         public void AddNewChallenge()
         {
+            EnsureServices();
             challenges.Add(new Challenge { Name = "New Challenge" });
         }
 
         [BoxGroup("Challenges"), Button(ButtonSizes.Large)]
         public void DeleteChallengeViaId()
         {
+            EnsureServices();
             _challengeRepository.DeleteChallenge(challenges_challengeId);
         }
 
         [BoxGroup("Challenges"), Button(ButtonSizes.Large)]
         public void UpdateFirstChallengeInList()
         {
+            EnsureServices();
             _challengeRepository.UpdateChallenge(challenges.FirstOrDefault());
+        }  
+        [BoxGroup("Challenges"), Button(ButtonSizes.Large)]
+        public void AddChallengeLocalisation()
+        {
+            EnsureServices();
+            _challengeRepository.UpsertLocalisedChallenge(challengeLocalisation);
         }
 
         #endregion

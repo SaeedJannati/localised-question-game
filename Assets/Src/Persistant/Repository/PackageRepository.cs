@@ -59,7 +59,9 @@ namespace GreenTomato.Data
 
         public void DeletePackage(string id)
         {
-            _dataService.Connection.Execute(@"DELETE FROM Package WHERE Id = ?", id);
+            GtLogger.Log($"Id:{id}");
+           var rowsAffected= _dataService.Connection.Execute(@"DELETE FROM Package WHERE Id = ?", id);
+           GtLogger.Log($"Rows affected: {rowsAffected}", Color.green);
         }
         public bool PackageExists(string id)
         {
@@ -71,7 +73,22 @@ namespace GreenTomato.Data
 
             return _dataService.Connection.ExecuteScalar<int>("SELECT COUNT(*) FROM Package WHERE Id = ?", id) > 0;
         }
-        
+
+        public void UpsertLocalisedPackage(PackageLocalisation packageLocalisation)
+        {
+            if (packageLocalisation == null)
+            {
+                GtLogger.Log("Package localisation is null. Cannot upsert.", Color.red);
+                return;
+            }
+
+            if (string.IsNullOrEmpty(packageLocalisation.PackageId) || packageLocalisation.LanguageId <= 0)
+            {
+                GtLogger.Log("Package ID or Language ID is invalid. Cannot upsert.", Color.red);
+                return;
+            }
+            _dataService.Connection.InsertOrReplace(packageLocalisation);
+        }
     }
 }
 
