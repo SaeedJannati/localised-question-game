@@ -1,14 +1,15 @@
 ﻿using System;
+using UnityEngine;
 
 namespace GreenTomato.Data
 {
     [Serializable]
     public class ChallengeDto
     {
-        public string Id { get; set; }
-        public string PackageId { get; set; }
-        public string Name { get; set; }
-        public string LocalisedName { get; set; }
-        public string LocalisedDescription { get; set; }
+       [field:SerializeField] public string Id { get; set; }
+       [field:SerializeField] public string PackageId { get; set; }
+       [field:SerializeField] public string Name { get; set; }
+       [field:SerializeField] public string LocalisedName { get; set; }
+       [field:SerializeField] public string LocalisedDescription { get; set; }
     }
 }

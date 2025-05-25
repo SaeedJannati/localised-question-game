@@ -9,9 +9,9 @@ namespace GreenTomato.Data
     [Serializable]
     public class Package
     {
-        [PrimaryKey]
-        public string Id { get; set; }= Guid.NewGuid().ToString();
-        public string Name { get; set; }
+        
+      [field:SerializeField]  public string Id { get; set; }= Guid.NewGuid().ToString();
+      [field:SerializeField]public string Name { get; set; }
     }
     
 }

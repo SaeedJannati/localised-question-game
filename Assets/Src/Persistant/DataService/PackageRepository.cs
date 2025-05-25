@@ -25,18 +25,6 @@ namespace GreenTomato.Data
             _dataService.Connection.Insert(package);
             return package;
         }
-
-        public bool PackageExists(string id)
-        {
-            if (string.IsNullOrEmpty(id))
-            {
-                GtLogger.Log("Package ID is null or empty. Cannot check existence.", Color.red);
-                return false;
-            }
-
-            return _dataService.Connection.ExecuteScalar<int>("SELECT COUNT(*) FROM Package WHERE Id = ?", id) > 0;
-        }
-
         public Package UpdatePackage(Package package)
         {
             if (!package.Id.Equals(package.Name))
@@ -53,7 +41,16 @@ namespace GreenTomato.Data
         {
             _dataService.Connection.Execute(@"DELETE FROM Package WHERE Id = ?", id);
         }
+        public bool PackageExists(string id)
+        {
+            if (string.IsNullOrEmpty(id))
+            {
+                GtLogger.Log("Package ID is null or empty. Cannot check existence.", Color.red);
+                return false;
+            }
 
+            return _dataService.Connection.ExecuteScalar<int>("SELECT COUNT(*) FROM Package WHERE Id = ?", id) > 0;
+        }
         
     }
 }

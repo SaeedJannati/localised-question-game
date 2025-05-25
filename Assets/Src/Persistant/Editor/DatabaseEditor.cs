@@ -20,6 +20,13 @@ namespace GreenTomato.Editor
         [BoxGroup("Challenges"), TableList(AlwaysExpanded = true)]
         public List<Challenge> challenges = new();
 
+        [BoxGroup("Challenges"), TableList(AlwaysExpanded = true)]
+        public List<ChallengeDto> retrievedChallenges = new();
+        [BoxGroup("Challenges")] public int challenges_languageId = 1;
+        [BoxGroup("Challenges")] public string challenges_packageId;
+        [BoxGroup("Challenges")] public string challenges_challengeId;
+        [BoxGroup("Challenges")] public string challenges_likeFilter;
+        [BoxGroup("Challenges"), Range(5, 10)] public int challenges_randomChallengeCount = 5;
         // --- Language Section ---
         [BoxGroup("Languages"), TableList(AlwaysExpanded = true)]
         public List<Language> languages = new();
@@ -28,7 +35,8 @@ namespace GreenTomato.Editor
         private PackageRepository _packageRepository;
         private ChallengeRepository _challengeRepository;
 
-        // --- Package Methods ---
+        #region package methods
+
         [BoxGroup("Packages"), Button(ButtonSizes.Large)]
         public void LoadPackages()
         {
@@ -47,6 +55,7 @@ namespace GreenTomato.Editor
                 else
                     _dataService.Connection.Insert(pkg);
             }
+
             AssetDatabase.Refresh();
             Debug.Log("Packages saved to database.");
         }
@@ -69,22 +78,47 @@ namespace GreenTomato.Editor
             }
         }
 
-        // --- Challenge Methods ---
+        #endregion
+
+
+        #region Challenge Methods
+        [BoxGroup("Challenges"), Button(ButtonSizes.Large)]
+        public void GetPackageChallenges()
+        {
+            EnsureServices();
+            retrievedChallenges = _challengeRepository.GetChallengesByPackageId(challenges_packageId, challenges_languageId);
+        }
+
+        [BoxGroup("Challenges"), Button(ButtonSizes.Large)]
+        public void GetRandomChallenges()
+        {
+            EnsureServices();
+            retrievedChallenges =
+                _challengeRepository.GetRandomChallengesFromPackage(challenges_packageId, challenges_languageId, challenges_randomChallengeCount);
+        }
+
+        [BoxGroup("Challenges"), Button(ButtonSizes.Large)]
+        public void GetChallengesWithLikeFilter()
+        {
+            EnsureServices();
+            retrievedChallenges = _challengeRepository.GetChallengesWithLikeFilter(challenges_languageId, challenges_packageId, challenges_likeFilter);
+        }
+
         [BoxGroup("Challenges"), Button(ButtonSizes.Large)]
         public void LoadChallenges()
         {
             EnsureServices();
             challenges = _dataService.Connection.Table<Challenge>().ToList();
         }
-
         [BoxGroup("Challenges"), Button(ButtonSizes.Large)]
         public void SaveChallenges()
         {
             EnsureServices();
             foreach (var ch in challenges)
             {
-                _dataService.Connection.InsertOrReplace(ch);
+                _challengeRepository.CreateChallenge(ch);
             }
+
             AssetDatabase.Refresh();
             Debug.Log("Challenges saved to database.");
         }
@@ -96,18 +130,21 @@ namespace GreenTomato.Editor
         }
 
         [BoxGroup("Challenges"), Button(ButtonSizes.Large)]
-        public void DeleteLastChallenge()
+        public void DeleteChallengeViaId()
         {
-            if (challenges.Count > 0)
-            {
-                var ch = challenges[^1];
-                EnsureServices();
-                _dataService.Connection.Execute("DELETE FROM Challenge WHERE Id = ?", ch.Id);
-                challenges.RemoveAt(challenges.Count - 1);
-            }
+          _challengeRepository.DeleteChallenge(challenges_challengeId);
         }
 
-        // --- Language Methods ---
+        [BoxGroup("Challenges"), Button(ButtonSizes.Large)]
+        public void UpdateFirstChallengeInList()
+        {
+            _challengeRepository.UpdateChallenge(challenges.FirstOrDefault());
+        }
+        #endregion
+
+
+        #region Language Methods
+
         [BoxGroup("Languages"), Button(ButtonSizes.Large)]
         public void LoadLanguages()
         {
@@ -123,6 +160,7 @@ namespace GreenTomato.Editor
             {
                 _dataService.Connection.InsertOrReplace(lang);
             }
+
             AssetDatabase.Refresh();
             Debug.Log("Languages saved to database.");
         }
@@ -153,6 +191,9 @@ namespace GreenTomato.Editor
         }
 
         [MenuItem("Green Tomato/Database Editor")]
+
+        #endregion
+     
         private static void OpenEditor()
         {
             var window = CreateInstance<DatabaseEditor>();
