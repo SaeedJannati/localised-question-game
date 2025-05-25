@@ -6,12 +6,12 @@ namespace Src.MainScene.UI
 {
     public class MainMenuUi: MonoBehaviour
     {
+        [SerializeField] SettingsUI _settingsUI;
         private void Awake()
         {
             LocalisationManager.GetKeys();
         }
 
-        [SerializeField] SettingsUI _settingsUI;
         public void OnSettingsButtonClicked()
         {
             _settingsUI.gameObject.SetActive(true);

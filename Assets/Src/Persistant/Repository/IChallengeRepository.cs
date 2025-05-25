@@ -12,6 +12,7 @@ namespace Src.Persistant.Data
         ChallengeDto GetChallengeById(string challengeId, int languageId);
         void UpdateChallenge(Challenge challenge);
         void DeleteChallenge(string challengeId);
-        void UpsertLocalisedChallenge(ChallengeLocalisation challengeLocalisation);
+        void UpdateLocalisedChallenge(ChallengeLocalisation challengeLocalisation);
+        void CreateChallengeLocalisation(ChallengeLocalisation challengeLocalisation);
     }
 }

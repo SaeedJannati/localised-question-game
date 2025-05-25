@@ -16,7 +16,7 @@ public class DataService
 
     public DataService()
     {
-        string DatabaseName="GreenTomato.db";
+        string DatabaseName = "GreenTomato.db";
 #if UNITY_EDITOR
         var dbPath = string.Format(@"Assets/StreamingAssets/{0}", DatabaseName);
 #else
@@ -71,7 +71,8 @@ public class DataService
         var dbPath = filepath;
 #endif
         Connection = new SQLiteConnection(dbPath, SQLiteOpenFlags.ReadWrite | SQLiteOpenFlags.Create);
-        Debug.Log("Final PATH: " + dbPath);
+        Connection.Execute("PRAGMA foreign_keys = ON;");
+        GtLogger.Log("Final PATH: " + dbPath, GtLogger.Colours.lightBlue);
         CreateDB();
         SeedDataBase();
     }
@@ -136,7 +137,6 @@ CREATE TABLE IF NOT EXISTS       Language (
         SeedPackages();
         SeedPackageLocalisations();
         SeedChallenges();
-        
     }
 
     private void SeedLanguages()
@@ -151,7 +151,8 @@ CREATE TABLE IF NOT EXISTS       Language (
         };
         Connection.InsertAll(languages);
     }
-private void SeedPackageLocalisations()
+
+    private void SeedPackageLocalisations()
     {
         var packageLocalisationsCount = Connection.Table<PackageLocalisation>().Count();
         if (packageLocalisationsCount > 0)
@@ -166,6 +167,7 @@ private void SeedPackageLocalisations()
         };
         Connection.Insert(packageLocalisation);
     }
+
     private void SeedPackages()
     {
         var packagesCount = Connection.Table<Package>().Count();
@@ -173,7 +175,6 @@ private void SeedPackageLocalisations()
             return;
         var package = new Package() { Name = "Random Package" };
         Connection.Insert(package);
-       
     }
 
     private void SeedChallenges()
@@ -212,6 +213,7 @@ private void SeedPackageLocalisations()
                 LocalisedDescription = challengesData.RandomChallenges[i].Russian
             });
         }
+
         Connection.InsertAll(challengeLocalisations);
     }
 }

@@ -10,8 +10,9 @@ namespace GreenTomato.Data
         PackageDto GetPackage(string id,int languageId);
         void DeletePackage(string id);
         bool PackageExists(string id);
-        void UpsertLocalisedPackage(PackageLocalisation packageLocalisation);
+        void UpdateLocalisedPackage(PackageLocalisation packageLocalisation);
         int GetChallengeCount(string packageId);
         bool IsValidName(string name);
+        void CreatePackageLocalisation(PackageLocalisation packageLocalisation);
     }
 }

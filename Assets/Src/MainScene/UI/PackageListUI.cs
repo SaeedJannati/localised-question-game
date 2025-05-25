@@ -20,8 +20,23 @@ namespace Src.MainScene.UI
         [Inject] private ILanguageRepository _languageRepository;
         [Inject] private AddressableLoader _addressableLoader;
         [Inject] ICurrentSelectedCardsManager _currentSelectedCardsManager;
+        [Inject] AddPackageUI _addPackageUI;
 
         private void Start()
+        {
+            FillPackages();
+            _addPackageUI.OnPackageAdded += OnNewPackageAdded;
+        }
+        public void OnAddPackageButtonClicked()
+        {
+            _addPackageUI.OnOpen();
+        }
+        private void OnDisable()
+        {
+            _addPackageUI.OnPackageAdded -= OnNewPackageAdded;
+        }
+
+        private void OnNewPackageAdded(string packageId)
         {
             FillPackages();
         }
@@ -47,7 +62,7 @@ namespace Src.MainScene.UI
                 var selectedCardsCount = _currentSelectedCardsManager.GetCardsInPackageCount(pack.Id);
                 var package = Instantiate(packageUI, _packageListParent);
                 _packageList.Add(package);
-                package.Initialise(pack.Name,selectedCardsCount, cardsCount, _addressableLoader, pack.Id);
+                package.Initialise(pack.Name, selectedCardsCount, cardsCount, _addressableLoader, pack.Id);
                 package.transform.SetAsFirstSibling();
             }
         }

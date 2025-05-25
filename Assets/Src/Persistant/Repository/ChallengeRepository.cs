@@ -51,7 +51,7 @@ namespace Src.Persistant.Data
                 , packageId, languageId, $"%{filter}%");
             return challenges;
         }
-        
+
         public List<ChallengeDto> GetRandomChallengesFromPackage(string packageId, int languageId, int count)
         {
             if (!_packageRepository.PackageExists(packageId))
@@ -79,10 +79,11 @@ namespace Src.Persistant.Data
             _dataService.Connection.Execute(sql, challenge.Id, challenge.PackageId, challenge.Name);
         }
 
-    
+
         public ChallengeDto GetChallengeById(string challengeId, int languageId)
         {
-            const string sql = @"select c.Id Id, p.id PackageId, c.Name Name, cl.LocalisedName LocalisedName, cl.LocalisedDescription LocalisedDescription
+            const string sql =
+                @"select c.Id Id, p.id PackageId, c.Name Name, cl.LocalisedName LocalisedName, cl.LocalisedDescription LocalisedDescription
                                 from Challenge c
                                 join Package p on c.PackageId = p.Id
                                  left join ChallengeLocalisation cl on c.Id = cl.ChallengeId
@@ -103,10 +104,33 @@ namespace Src.Persistant.Data
             const string sql = @"DELETE FROM Challenge WHERE Id = ?;";
             _dataService.Connection.Execute(sql, challengeId);
         }
-        public void UpsertLocalisedChallenge(ChallengeLocalisation challengeLocalisation)
+
+        public void UpdateLocalisedChallenge(ChallengeLocalisation challengeLocalisation)
         {
-            _dataService.Connection.InsertOrReplace(challengeLocalisation);
+            _dataService.Connection.Update(challengeLocalisation);
+        }
+
+        public void CreateChallengeLocalisation(ChallengeLocalisation challengeLocalisation)
+        {
+            if (challengeLocalisation == null)
+            {
+                GtLogger.Log("Challenge localisation is null. Cannot create.", Color.red);
+                return;
+            }
+
+            if (string.IsNullOrEmpty(challengeLocalisation.ChallengeId) || challengeLocalisation.LanguageId <= 0)
+            {
+                GtLogger.Log("Challenge ID or Language ID is invalid. Cannot create.", Color.red);
+                return;
+            }
+
+            _dataService.Connection.Execute(
+                @"INSERT INTO ChallengeLocalisation (ChallengeId, LanguageId, LocalisedName, LocalisedDescription) 
+                  VALUES (?, ?, ?, ?);",
+                challengeLocalisation.ChallengeId,
+                challengeLocalisation.LanguageId,
+                challengeLocalisation.LocalisedName,
+                challengeLocalisation.LocalisedDescription);
         }
     }
 }
-

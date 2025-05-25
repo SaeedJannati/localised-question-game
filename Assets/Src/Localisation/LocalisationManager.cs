@@ -16,7 +16,6 @@ namespace GreenTomato.Localisation
             var json = Resources.Load<TextAsset>($"Localisation/localisation_{langCode}");
             var wrapper = JsonUtility.FromJson<Wrapper>("{\"items\":" + json.text + "}");
             _dict = new Dictionary<string, string>();
-            GtLogger.Log(JsonConvert.SerializeObject(_dict, Formatting.Indented));
             foreach (var item in wrapper.items)
                 _dict[item.key] = item.value;
         }

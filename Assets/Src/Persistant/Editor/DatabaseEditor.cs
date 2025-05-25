@@ -87,7 +87,7 @@ namespace GreenTomato.Editor
         public void AddPackageLocalisation()
         {
             EnsureServices();
-            _packageRepository.UpsertLocalisedPackage(packageLocalisation);
+            _packageRepository.UpdateLocalisedPackage(packageLocalisation);
         }
         #endregion
 
@@ -163,7 +163,7 @@ namespace GreenTomato.Editor
         public void AddChallengeLocalisation()
         {
             EnsureServices();
-            _challengeRepository.UpsertLocalisedChallenge(challengeLocalisation);
+            _challengeRepository.UpdateLocalisedChallenge(challengeLocalisation);
         }
 
         #endregion
