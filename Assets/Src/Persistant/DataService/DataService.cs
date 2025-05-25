@@ -5,6 +5,7 @@ using System.Collections;
 using System.IO;
 #endif
 using System.Collections.Generic;
+using System.Linq;
 using GreenTomato.Data;
 using GreenTomato.General;
 using Newtonsoft.Json;
@@ -132,7 +133,9 @@ CREATE TABLE IF NOT EXISTS       Language (
     {
         SeedLanguages();
         SeedPackages();
+        SeedPackageLocalisations();
         SeedChallenges();
+        
     }
 
     private void SeedLanguages()
@@ -147,7 +150,21 @@ CREATE TABLE IF NOT EXISTS       Language (
         };
         Connection.InsertAll(languages);
     }
-
+private void SeedPackageLocalisations()
+    {
+        var packageLocalisationsCount = Connection.Table<PackageLocalisation>().Count();
+        if (packageLocalisationsCount > 0)
+            return;
+        var package = Connection.Table<Package>().FirstOrDefault();
+        var packageLocalisation = new PackageLocalisation
+        {
+            PackageId = package?.Id,
+            LanguageId = 1, // English
+            LocalisedName = package?.Name,
+            LocalisedDescription = "This is a random package"
+        };
+        Connection.Insert(packageLocalisation);
+    }
     private void SeedPackages()
     {
         var packagesCount = Connection.Table<Package>().Count();
@@ -155,6 +172,7 @@ CREATE TABLE IF NOT EXISTS       Language (
             return;
         var package = new Package() { Name = "Random Package" };
         Connection.Insert(package);
+       
     }
 
     private void SeedChallenges()

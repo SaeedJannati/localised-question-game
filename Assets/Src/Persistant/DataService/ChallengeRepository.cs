@@ -28,8 +28,8 @@ namespace Src.Persistant.Data
             var challenges = _dataService.Connection.Query<ChallengeDto>(
                 @"select c.Id Id,p.id PackageId, c.Name Name,cl.LocalisedName  LocalisedName,cl.LocalisedDescription LocalisedDescription
                     from Challenge c
-                       join Package p on c.PackageId=p.Id
-                        join  ChallengeLocalisation cl on c.Id = cl.ChallengeId
+                     join Package p on c.PackageId=p.Id
+                       left join  ChallengeLocalisation cl on c.Id = cl.ChallengeId
                       where PackageId=? and  LanguageId=?;", packageId, languageId);
             return challenges;
         }
@@ -45,8 +45,8 @@ namespace Src.Persistant.Data
             var challenges = _dataService.Connection.Query<ChallengeDto>(
                 @"select c.Id Id,p.id PackageId, c.Name Name,cl.LocalisedName  LocalisedName,cl.LocalisedDescription LocalisedDescription
                         from Challenge c
-                           join Package p on c.PackageId=p.Id
-                            join  ChallengeLocalisation cl on c.Id = cl.ChallengeId
+                         join Package p on c.PackageId=p.Id
+                        left    join  ChallengeLocalisation cl on c.Id = cl.ChallengeId
                           where PackageId=? and  LanguageId=? and LocalisedDescription like ?;"
                 , packageId, languageId, $"%{filter}%");
             return challenges;
@@ -64,7 +64,7 @@ namespace Src.Persistant.Data
                 @"select c.Id Id,p.id PackageId, c.Name Name,cl.LocalisedName  LocalisedName,cl.LocalisedDescription LocalisedDescription
                         from Challenge c
                         join Package p on c.PackageId = p.Id
-                        join ChallengeLocalisation cl on c.Id = cl.ChallengeId
+                        left join ChallengeLocalisation cl on c.Id = cl.ChallengeId
                         where c.PackageId = ?
                         and cl.LanguageId = ?
                         order by random()
@@ -85,7 +85,7 @@ namespace Src.Persistant.Data
             const string sql = @"select c.Id Id, p.id PackageId, c.Name Name, cl.LocalisedName LocalisedName, cl.LocalisedDescription LocalisedDescription
                                 from Challenge c
                                 join Package p on c.PackageId = p.Id
-                                join ChallengeLocalisation cl on c.Id = cl.ChallengeId
+                                 left join ChallengeLocalisation cl on c.Id = cl.ChallengeId
                                 where c.Id = ? and cl.LanguageId = ?;";
             return _dataService.Connection.Query<ChallengeDto>(sql, challengeId, languageId).FirstOrDefault();
         }

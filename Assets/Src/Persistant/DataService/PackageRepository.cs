@@ -15,13 +15,8 @@ namespace GreenTomato.Data
             _dataService = dataService;
         }
 
-        public Package CreatePackage(string name)
+        public Package CreatePackage(Package package)
         {
-            var package = new Package
-            {
-                Id = Guid.NewGuid().ToString(),
-                Name = name
-            };
             _dataService.Connection.Insert(package);
             return package;
         }
@@ -35,6 +30,31 @@ namespace GreenTomato.Data
 
             _dataService.Connection.Update(package);
             return package;
+        }
+        public List<PackageDto> GetAllPackages(int languageId)
+        {
+            return _dataService.Connection.Query<PackageDto>(@"select p.Id Id,p.Name Name,pl.LocalisedName LocalisedName, pl.LocalisedDescription LocalisedDescription
+                                        from Package p
+                                        left join PackageLocalisation pl on p.id = pl.packageId
+                                        left join Language l on pl.LanguageId=l.Id
+                                        where l.Id=?
+                                        order by p.Name;", languageId).ToList();
+        }
+        public PackageDto GetPackage(string id,int languageId)
+        {
+            if (string.IsNullOrEmpty(id))
+            {
+                GtLogger.Log("Package ID is null or empty. Cannot retrieve package.", Color.red);
+                return null;
+            }
+
+            return _dataService.Connection.Query<PackageDto>(@"select p.Id PackagId,p.Name Name,pl.LocalisedName LocalisedName, pl.LocalisedDescription LocalisedDescription
+                                        from Package p
+                                        left join PackageLocalisation pl on p.id = pl.packageId
+                                        left join Language l on pl.LanguageId=l.Id
+                                        where l.Id=?
+                                        where p.Id=?
+                                        limit 1;",languageId, id).FirstOrDefault();
         }
 
         public void DeletePackage(string id)

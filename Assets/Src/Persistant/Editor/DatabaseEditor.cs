@@ -12,9 +12,15 @@ namespace GreenTomato.Editor
 {
     public class DatabaseEditor : SerializedScriptableObject
     {
+        public int languageId = 1;
+
         // --- Package Section ---
         [BoxGroup("Packages"), TableList(AlwaysExpanded = true)]
         public List<Package> packages = new();
+
+        [BoxGroup("Packages")] public List<PackageDto> retrievedPackages = new();
+
+        [BoxGroup("Packages")] public string packages_packageId;
 
         // --- Challenge Section ---
         [BoxGroup("Challenges"), TableList(AlwaysExpanded = true)]
@@ -22,11 +28,13 @@ namespace GreenTomato.Editor
 
         [BoxGroup("Challenges"), TableList(AlwaysExpanded = true)]
         public List<ChallengeDto> retrievedChallenges = new();
-        [BoxGroup("Challenges")] public int challenges_languageId = 1;
+
         [BoxGroup("Challenges")] public string challenges_packageId;
         [BoxGroup("Challenges")] public string challenges_challengeId;
         [BoxGroup("Challenges")] public string challenges_likeFilter;
+
         [BoxGroup("Challenges"), Range(5, 10)] public int challenges_randomChallengeCount = 5;
+
         // --- Language Section ---
         [BoxGroup("Languages"), TableList(AlwaysExpanded = true)]
         public List<Language> languages = new();
@@ -41,7 +49,7 @@ namespace GreenTomato.Editor
         public void LoadPackages()
         {
             EnsureServices();
-            packages = _dataService.Connection.Table<Package>().ToList();
+            retrievedPackages = _packageRepository.GetAllPackages(languageId);
         }
 
         [BoxGroup("Packages"), Button(ButtonSizes.Large)]
@@ -51,9 +59,9 @@ namespace GreenTomato.Editor
             foreach (var pkg in packages)
             {
                 if (_packageRepository.PackageExists(pkg.Id))
-                    _dataService.Connection.Update(pkg);
+                    _packageRepository.UpdatePackage(pkg);
                 else
-                    _dataService.Connection.Insert(pkg);
+                    _packageRepository.CreatePackage(pkg);
             }
 
             AssetDatabase.Refresh();
@@ -67,26 +75,22 @@ namespace GreenTomato.Editor
         }
 
         [BoxGroup("Packages"), Button(ButtonSizes.Large)]
-        public void DeleteLastPackage()
+        public void DeletePackageViaId()
         {
-            if (packages.Count > 0)
-            {
-                var pkg = packages[^1];
-                EnsureServices();
-                _packageRepository.DeletePackage(pkg.Id);
-                packages.RemoveAt(packages.Count - 1);
-            }
+            EnsureServices();
+            _packageRepository.DeletePackage(packages.FirstOrDefault()?.Id);
         }
 
         #endregion
 
 
         #region Challenge Methods
+
         [BoxGroup("Challenges"), Button(ButtonSizes.Large)]
         public void GetPackageChallenges()
         {
             EnsureServices();
-            retrievedChallenges = _challengeRepository.GetChallengesByPackageId(challenges_packageId, challenges_languageId);
+            retrievedChallenges = _challengeRepository.GetChallengesByPackageId(challenges_packageId, languageId);
         }
 
         [BoxGroup("Challenges"), Button(ButtonSizes.Large)]
@@ -94,14 +98,17 @@ namespace GreenTomato.Editor
         {
             EnsureServices();
             retrievedChallenges =
-                _challengeRepository.GetRandomChallengesFromPackage(challenges_packageId, challenges_languageId, challenges_randomChallengeCount);
+                _challengeRepository.GetRandomChallengesFromPackage(challenges_packageId, languageId,
+                    challenges_randomChallengeCount);
         }
 
         [BoxGroup("Challenges"), Button(ButtonSizes.Large)]
         public void GetChallengesWithLikeFilter()
         {
             EnsureServices();
-            retrievedChallenges = _challengeRepository.GetChallengesWithLikeFilter(challenges_languageId, challenges_packageId, challenges_likeFilter);
+            retrievedChallenges =
+                _challengeRepository.GetChallengesWithLikeFilter(languageId, challenges_packageId,
+                    challenges_likeFilter);
         }
 
         [BoxGroup("Challenges"), Button(ButtonSizes.Large)]
@@ -110,6 +117,7 @@ namespace GreenTomato.Editor
             EnsureServices();
             challenges = _dataService.Connection.Table<Challenge>().ToList();
         }
+
         [BoxGroup("Challenges"), Button(ButtonSizes.Large)]
         public void SaveChallenges()
         {
@@ -132,7 +140,7 @@ namespace GreenTomato.Editor
         [BoxGroup("Challenges"), Button(ButtonSizes.Large)]
         public void DeleteChallengeViaId()
         {
-          _challengeRepository.DeleteChallenge(challenges_challengeId);
+            _challengeRepository.DeleteChallenge(challenges_challengeId);
         }
 
         [BoxGroup("Challenges"), Button(ButtonSizes.Large)]
@@ -140,6 +148,7 @@ namespace GreenTomato.Editor
         {
             _challengeRepository.UpdateChallenge(challenges.FirstOrDefault());
         }
+
         #endregion
 
 
@@ -193,7 +202,7 @@ namespace GreenTomato.Editor
         [MenuItem("Green Tomato/Database Editor")]
 
         #endregion
-     
+
         private static void OpenEditor()
         {
             var window = CreateInstance<DatabaseEditor>();
