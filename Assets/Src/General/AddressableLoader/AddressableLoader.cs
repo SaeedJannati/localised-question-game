@@ -21,7 +21,7 @@ namespace GreenTomato.General
             return output;
         }
 
-        public async Task<Sprite> LoadSprite(AssetReferenceSprite reference)
+        public static async Task<Sprite> LoadSprite(AssetReferenceSprite reference)
         {
             var oprtn = Addressables.LoadAssetAsync<Sprite>(reference);
             while (!oprtn.IsDone)

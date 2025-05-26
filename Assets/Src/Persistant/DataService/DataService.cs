@@ -197,6 +197,7 @@ CREATE TABLE IF NOT EXISTS       Language (
                 LocalisedName = challengeEntity.Name,
                 LocalisedDescription = challengesData.RandomChallenges[i].English
             });
+          
             challengeLocalisations.Add(new ChallengeLocalisation
             {
                 ChallengeId = challengeEntity.Id,
@@ -206,6 +207,16 @@ CREATE TABLE IF NOT EXISTS       Language (
             });
         }
 
-        Connection.InsertAll(challengeLocalisations);
+        challengeLocalisations.ForEach( AddChallengeLocalisation);
     }
+
+    private void AddChallengeLocalisation(ChallengeLocalisation challengeLocalisations)
+    {
+        Connection.Execute(
+            "INSERT INTO ChallengeLocalisation (ChallengeId, LanguageId, LocalisedName, LocalisedDescription) VALUES (?, ?, ?, ?)",
+            challengeLocalisations.ChallengeId, challengeLocalisations.LanguageId, challengeLocalisations.LocalisedName, challengeLocalisations.LocalisedDescription
+        );
+        
+    }
+   
 }

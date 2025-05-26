@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5870dfd0f1fe5da4d81e761451b0f027, type: 3}
+  m_Name: ToggleModel
+  m_EditorClassIdentifier: 
+  <OffSprite>k__BackingField:
+    m_AssetGUID: 6a17e8c4e5b89644ca97a6945facf55a
+    m_SubObjectName: Toggle
+    m_SubObjectType: UnityEngine.Sprite, UnityEngine.CoreModule, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+    m_EditorAssetChanged: 1
+  <OnSprite>k__BackingField:
+    m_AssetGUID: 6a17e8c4e5b89644ca97a6945facf55a
+    m_SubObjectName: Toggle (1)
+    m_SubObjectType: UnityEngine.Sprite, UnityEngine.CoreModule, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+    m_EditorAssetChanged: 1

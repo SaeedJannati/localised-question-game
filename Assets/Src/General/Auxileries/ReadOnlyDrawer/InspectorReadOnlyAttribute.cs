@@ -6,7 +6,6 @@ namespace GreenTomato.General.Editor
 {
     public class InspectorReadOnlyAttribute : PropertyAttribute
     {
-
     }
 }
 

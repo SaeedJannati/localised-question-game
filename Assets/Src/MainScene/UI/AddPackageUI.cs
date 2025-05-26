@@ -53,15 +53,15 @@ public class AddPackageUI : MonoBehaviour
     };
     _packageRepository.CreatePackageLocalisation(localisedPackage);
     OnPackageAdded?.Invoke(package.Id);
-    OnClose();
+    Close();
   }
 
-  public void OnClose()
+  public void Close()
   {
     gameObject.SetActive(false);
   }
 
-  public void OnOpen()
+  public void Open()
   {
     gameObject.SetActive(true);
   }

@@ -58,7 +58,7 @@ namespace GreenTomato.Data
                                         left join PackageLocalisation pl on p.id = pl.packageId
                                         left join Language l on pl.LanguageId=l.Id
                                         where l.Id=?
-                                        where p.Id=?
+                                        and p.Id=?
                                         limit 1;", languageId, id).FirstOrDefault();
         }
 

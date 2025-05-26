@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using GreenTomato.Data;
 using GreenTomato.General;
 using GreenTomato.LocalConfig;
-using Src.MainScene.CurrentSelectedCardsManager;
+using Src.MainScene.CurrentSelectedCardsManagers;
 using Src.Persistant.Repository;
 using UnityEngine;
 using Zenject;
@@ -12,15 +12,16 @@ namespace Src.MainScene.UI
 {
     public class PackageListUI : MonoBehaviour
     {
-        [SerializeField] PackageListModel _model;
+        [SerializeField]private PackageListModel _model;
         [SerializeField] private Transform _packageListParent;
         [SerializeField] private Transform _createNewPackageButton;
         [SerializeField] private List<PackageUI> _packageList;
+        [Inject]private ChallengesMenu _challengesMenu;
         [Inject] private IPackageRepository _packageRepository;
         [Inject] private ILanguageRepository _languageRepository;
         [Inject] private AddressableLoader _addressableLoader;
-        [Inject] ICurrentSelectedCardsManager _currentSelectedCardsManager;
-        [Inject] AddPackageUI _addPackageUI;
+        [Inject]private ICurrentSelectedCardsManager _currentSelectedCardsManager;
+        [Inject]private AddPackageUI _addPackageUI;
 
         private void Start()
         {
@@ -29,7 +30,7 @@ namespace Src.MainScene.UI
         }
         public void OnAddPackageButtonClicked()
         {
-            _addPackageUI.OnOpen();
+            _addPackageUI.Open();
         }
         private void OnDisable()
         {
@@ -62,9 +63,14 @@ namespace Src.MainScene.UI
                 var selectedCardsCount = _currentSelectedCardsManager.GetCardsInPackageCount(pack.Id);
                 var package = Instantiate(packageUI, _packageListParent);
                 _packageList.Add(package);
-                package.Initialise(pack.Name, selectedCardsCount, cardsCount, _addressableLoader, pack.Id);
+                package.Initialise(pack.Name, selectedCardsCount, cardsCount, pack.Id,this);
                 package.transform.SetAsFirstSibling();
             }
+        }
+
+        public void OnPackageClicked(string packageId)
+        {
+            _challengesMenu.Open(packageId);
         }
     }
 }

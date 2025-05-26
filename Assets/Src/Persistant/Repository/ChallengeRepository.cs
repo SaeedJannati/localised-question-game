@@ -9,9 +9,9 @@ namespace Src.Persistant.Data
     public class ChallengeRepository : IChallengeRepository
     {
         private readonly DataService _dataService;
-        private readonly PackageRepository _packageRepository;
+        private readonly IPackageRepository _packageRepository;
 
-        public ChallengeRepository(DataService dataService, PackageRepository packageRepository)
+        public ChallengeRepository(DataService dataService, IPackageRepository packageRepository)
         {
             _dataService = dataService;
             _packageRepository = packageRepository;
@@ -131,6 +131,14 @@ namespace Src.Persistant.Data
                 challengeLocalisation.LanguageId,
                 challengeLocalisation.LocalisedName,
                 challengeLocalisation.LocalisedDescription);
+        }
+        public   void AddChallengeLocalisation(ChallengeLocalisation challengeLocalisations)
+        {
+            _dataService.Connection.Execute(
+                "INSERT INTO ChallengeLocalisation (ChallengeId, LanguageId, LocalisedName, LocalisedDescription) VALUES (?, ?, ?, ?)",
+                challengeLocalisations.ChallengeId, challengeLocalisations.LanguageId, challengeLocalisations.LocalisedName, challengeLocalisations.LocalisedDescription
+            );
+        
         }
     }
 }

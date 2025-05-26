@@ -16,5 +16,6 @@ namespace Src.MainScene.UI
         {
             _settingsUI.gameObject.SetActive(true);
         }
+        
     }
 }

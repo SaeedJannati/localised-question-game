@@ -14,5 +14,6 @@ namespace Src.Persistant.Data
         void DeleteChallenge(string challengeId);
         void UpdateLocalisedChallenge(ChallengeLocalisation challengeLocalisation);
         void CreateChallengeLocalisation(ChallengeLocalisation challengeLocalisation);
+        void AddChallengeLocalisation(ChallengeLocalisation challengeLocalisations);
     }
 }

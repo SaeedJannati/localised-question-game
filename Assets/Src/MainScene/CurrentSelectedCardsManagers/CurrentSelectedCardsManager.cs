@@ -1,0 +1,37 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using GreenTomato.General;
+using Src.MainScene.CurrentSelectedCardsManagers.Dto;
+using UnityEngine;
+
+namespace Src.MainScene.CurrentSelectedCardsManagers
+{
+    public class CurrentSelectedCardsManager : MonoBehaviour, ICurrentSelectedCardsManager
+    {
+        [SerializeField] List<SelectedChallenge> _selectedChallenges = new List<SelectedChallenge>();
+        public Action<int> onSelectedCardCountChange { get; set; }
+
+        public int GetCardsInPackageCount(string packageId)
+        {
+            return _selectedChallenges.Count(p => p.packageId == packageId);
+        }
+
+        public void AddChallenge(SelectedChallenge challenge)
+        {
+            _selectedChallenges.Add(challenge);
+            onSelectedCardCountChange?.Invoke(_selectedChallenges.Count);
+        }
+
+        public void RemoveChallenge(SelectedChallenge challenge)
+        {
+            _selectedChallenges.Remove(challenge);
+            onSelectedCardCountChange?.Invoke(_selectedChallenges.Count);
+        }
+
+        public bool HasChallenge(string challengeId)
+        {
+            return _selectedChallenges.Any(p => p.challengeId == challengeId);
+        }
+    }
+}

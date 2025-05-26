@@ -1,6 +1,7 @@
-﻿using Src.MainScene.CurrentSelectedCardsManager.Dto;
+﻿using System;
+using Src.MainScene.CurrentSelectedCardsManagers.Dto;
 
-namespace Src.MainScene.CurrentSelectedCardsManager
+namespace Src.MainScene.CurrentSelectedCardsManagers
 {
     public interface ICurrentSelectedCardsManager
     {
@@ -8,5 +9,6 @@ namespace Src.MainScene.CurrentSelectedCardsManager
          void RemoveChallenge(SelectedChallenge challenge);
          bool HasChallenge(string challengeId);
          int GetCardsInPackageCount(string packageId);
+         public Action<int> onSelectedCardCountChange { get; set; }
     }
 }
