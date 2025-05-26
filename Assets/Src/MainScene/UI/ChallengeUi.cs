@@ -1,4 +1,5 @@
-﻿using System.Threading.Tasks;
+﻿using System.Collections;
+using System.Threading.Tasks;
 using GreenTomato.Data;
 using GreenTomato.General;
 using Sirenix.OdinInspector;
@@ -20,6 +21,7 @@ namespace Src.MainScene.UI
         [SerializeField] private string _challengeId;
         [SerializeField] private string _packageId;
         [SerializeField] bool _isSelected;
+        [SerializeField] VerticalLayoutGroup _verticalLayout;
         private ICurrentSelectedCardsManager _selectedCardsManager;
 
         private void OnEnable()
@@ -67,6 +69,14 @@ namespace Src.MainScene.UI
             _textTitle.color=colour;
             _textDescription.color=colour;
             _customToggle.Initlialise(_isSelected);
+            await Task.Delay(100);
+            StartCoroutine(UpdateSpaceRoutine());
+        }
+
+        IEnumerator UpdateSpaceRoutine()
+        {
+            yield return null;
+            _verticalLayout.spacing = 25.0f;
         }
     }
 }

@@ -14,7 +14,7 @@ namespace Src.MainScene.UI
 
         public void OnSettingsButtonClicked()
         {
-            _settingsUI.gameObject.SetActive(true);
+            _settingsUI.Open();
         }
         
     }

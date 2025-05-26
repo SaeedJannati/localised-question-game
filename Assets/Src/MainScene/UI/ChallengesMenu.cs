@@ -22,6 +22,7 @@ namespace GreenTomato.General
         [Inject] private ILanguageRepository _languageRepository;
         [Inject] AddressableLoader _addressableLoader;
         [Inject] ICurrentSelectedCardsManager _currentSelectedCardsManager;
+        [Inject] AddChallengeUI _addChallengeUI;
         [SerializeField] private TMP_Text _textPacakgeTitle;
         [SerializeField] private TMP_Text _textCardsInfo;
         [SerializeField] TMP_InputField _inputFieldSearch;
@@ -32,6 +33,7 @@ namespace GreenTomato.General
         [SerializeField] Transform _challengesParent;
         [SerializeField] List<ChallengeUi> _challengesUi;
         private int _challengeCount;
+
         public void Initialise()
         {
             var chosenLanguage = LocalConfigManager.LoadPlayerConfig().ChosenLanguage;
@@ -46,37 +48,46 @@ namespace GreenTomato.General
 
         private void Start()
         {
-            _currentSelectedCardsManager.onSelectedCardCountChange+=OnSelectedCardsCountChange;
+            _currentSelectedCardsManager.onSelectedCardCountChange += OnSelectedCardsCountChange;
         }
+
         private void OnDestroy()
         {
-            _currentSelectedCardsManager.onSelectedCardCountChange-=OnSelectedCardsCountChange;
+            _currentSelectedCardsManager.onSelectedCardCountChange -= OnSelectedCardsCountChange;
         }
-  
+
         private void OnEnable()
         {
-            _selectAllToggle.OnToggle+=OnSelectAllToggle;
+            _selectAllToggle.OnToggle += OnSelectAllToggle;
+            _addChallengeUI.OnChallengeAdded+= OnChallengeAdded;
         }
+
         private void OnSelectedCardsCountChange(int cardsCount)
         {
             FillCardsInfoText();
-
         }
+
         private void FillCardsInfoText()
         {
-            _textCardsInfo.text = $"{_currentSelectedCardsManager.GetCardsInPackageCount(_packageId)}/{_challengeCount}" ;
+            _textCardsInfo.text =
+                $"{_currentSelectedCardsManager.GetCardsInPackageCount(_packageId)}/{_challengeCount}";
         }
+
         private void OnSelectAllToggle(bool isOn)
         {
-            _challengesUi.ForEach(c =>
-            {
-                c.OnToggle(isOn);
-            });
+            _challengesUi.ForEach(c => { c.OnToggle(isOn); });
+            
         }
 
         private void OnDisable()
         {
-            _selectAllToggle.OnToggle-=OnSelectAllToggle;
+            _selectAllToggle.OnToggle -= OnSelectAllToggle;
+            _addChallengeUI.OnChallengeAdded-= OnChallengeAdded;
+        }
+
+        private void OnChallengeAdded(string challengeId)
+        {
+            Initialise();
         }
 
         public void OnValueChange(string text)
@@ -86,29 +97,34 @@ namespace GreenTomato.General
                 Initialise();
             }
         }
+
         public void OnSearchClick()
         {
-            if(_inputFieldSearch.text.Length<3)
+            if (_inputFieldSearch.text.Length < 3)
             {
                 GtLogger.Log("Search text must be at least 3 characters long", GtLogger.Colours.lightRed);
                 return;
             }
+
             var chosenLanguage = LocalConfigManager.LoadPlayerConfig().ChosenLanguage;
             var languageId = _languageRepository.GetLanguageIdByShortName(chosenLanguage);
-            var challenges = _challengeRepository.GetChallengesWithLikeFilter(languageId,_packageId,_inputFieldSearch.text);
+            var challenges =
+                _challengeRepository.GetChallengesWithLikeFilter(languageId, _packageId, _inputFieldSearch.text);
             FillChallenges(challenges);
         }
-        public void Open(string packageId)
+
+        public async void Open(string packageId)
         {
             gameObject.SetActive(true);
-            Fade(true);
+            await Fade(true);
             _packageId = packageId;
             Initialise();
         }
 
-        public void Close()
+        public async void Close()
         {
-            Fade(false);
+            ClearChallenges();
+            await Fade(false);
             gameObject.SetActive(false);
         }
 
@@ -139,9 +155,14 @@ namespace GreenTomato.General
             foreach (var challenge in challenges)
             {
                 var challengeUi = Instantiate(challengeUiPrefab, _challengesParent);
-                challengeUi.Initialise(challenge,_currentSelectedCardsManager);
+                challengeUi.Initialise(challenge, _currentSelectedCardsManager);
                 _challengesUi.Add(challengeUi);
             }
+        }
+
+        public void OnCreateCustomChallengeClick()
+        {
+            _addChallengeUI.Open(_packageId);
         }
     }
 }
