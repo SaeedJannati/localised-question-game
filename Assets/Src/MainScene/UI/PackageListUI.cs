@@ -23,11 +23,13 @@ namespace Src.MainScene.UI
         [Inject] private AddressableLoader _addressableLoader;
         [Inject]private ICurrentSelectedCardsManager _currentSelectedCardsManager;
         [Inject]private AddPackageUI _addPackageUI;
+        [Inject] private RemovePanelUI _removePanelUI;
         private void Start()
         {
             FillPackages();
             _addPackageUI.OnPackageAdded += OnNewPackageAdded;
             _challengesMenu.OnClose+=OnChallengesMenuClosed;
+            _removePanelUI.OnRemove += OnRemovePanelRemove;
         }
         public void OnAddPackageButtonClicked()
         {
@@ -37,6 +39,14 @@ namespace Src.MainScene.UI
         {
             _addPackageUI.OnPackageAdded -= OnNewPackageAdded;
             _challengesMenu.OnClose-=OnChallengesMenuClosed;
+            _removePanelUI.OnRemove -= OnRemovePanelRemove;
+        }
+
+        private void OnRemovePanelRemove((bool isPackge, string id) info)
+        {
+            if(!info.isPackge)
+                return;
+            FillPackages();
         }
 
         private void OnChallengesMenuClosed()
@@ -71,7 +81,7 @@ namespace Src.MainScene.UI
                 var selectedCardsCount = _currentSelectedCardsManager.GetCardsInPackageCount(pack.Id);
                 var package = Instantiate(packageUI, _packageListParent);
                 _packageList.Add(package);
-                package.Initialise(pack.Name, selectedCardsCount, cardsCount, pack.Id,this);
+                package.Initialise(pack.Name, selectedCardsCount, cardsCount, pack.Id,this,_removePanelUI);
                 package.transform.SetAsFirstSibling();
             }
         }

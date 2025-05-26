@@ -17,6 +17,11 @@ namespace Src.MainScene.CurrentSelectedCardsManagers
             return _selectedChallenges.Count(p => p.packageId == packageId);
         }
 
+        public int GetCardsCount()
+        {
+            return _selectedChallenges.Count;
+        }
+
         public void AddChallenge(SelectedChallenge challenge)
         {
             if(HasChallenge(challenge.challengeId))
@@ -25,9 +30,17 @@ namespace Src.MainScene.CurrentSelectedCardsManagers
             onSelectedCardCountChange?.Invoke(_selectedChallenges.Count);
         }
 
-        public void RemoveChallenge(SelectedChallenge challenge)
+        public void RemoveChallenge(string challengeId)
         {
+            var challenge = _selectedChallenges.FirstOrDefault(p => p.packageId == challengeId);
             _selectedChallenges.Remove(challenge);
+            onSelectedCardCountChange?.Invoke(_selectedChallenges.Count);
+        }
+
+        public void RemovePackage(string packageId)
+        {
+            var challengesToRemove = _selectedChallenges.Where(p => p.packageId == packageId).Select(p=>p.challengeId).ToHashSet();
+            _selectedChallenges.RemoveAll(p=>challengesToRemove.Contains(p.challengeId));
             onSelectedCardCountChange?.Invoke(_selectedChallenges.Count);
         }
 

@@ -17,6 +17,7 @@ namespace Src.MainScene.UI
         [SerializeField] private string _packageId;
         [SerializeField] Image _backGroundImage;
         [SerializeField] Image _checkImage;
+        private RemovePanelUI _removePanelUI;
         private PackageListUI _packageListUI;
 #if UNITY_EDITOR
         [ValueDropdown(nameof(GetKeysDropdown))]
@@ -32,8 +33,9 @@ namespace Src.MainScene.UI
         private AddressableLoader _addressableLoader;
 
         public async void Initialise(string name, int chosenCardsCount, int cardsCount, string packageId,
-            PackageListUI packageListUI)
+            PackageListUI packageListUI, RemovePanelUI removePanelUI)
         {
+            _removePanelUI = removePanelUI;
             _packageListUI = packageListUI;
             _packageId = packageId;
             var cardsInfoStr = "";
@@ -72,6 +74,10 @@ namespace Src.MainScene.UI
             return LocalisationManager.GetKeys();
         }
 
+        public void OnDeleteClick()
+        {
+            _removePanelUI.Open(true, _packageId);
+        }
         public void OnClick()
         {
             _packageListUI.OnPackageClicked(_packageId);

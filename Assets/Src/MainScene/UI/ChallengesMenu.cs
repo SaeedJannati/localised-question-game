@@ -17,22 +17,23 @@ namespace GreenTomato.General
 {
     public class ChallengesMenu : MonoBehaviour
     {
-        [Inject] IPackageRepository _packageRepository;
-        [Inject] IChallengeRepository _challengeRepository;
+        [Inject] private IPackageRepository _packageRepository;
+        [Inject] private IChallengeRepository _challengeRepository;
         [Inject] private ILanguageRepository _languageRepository;
-        [Inject] AddressableLoader _addressableLoader;
-        [Inject] ICurrentSelectedCardsManager _currentSelectedCardsManager;
-        [Inject] AddChallengeUI _addChallengeUI;
+        [Inject] private AddressableLoader _addressableLoader;
+        [Inject] private ICurrentSelectedCardsManager _currentSelectedCardsManager;
+        [Inject] private AddChallengeUI _addChallengeUI;
         [Inject] private AddRandomChallengesUi _addRandomChallengesUi;
+        [Inject] private RemovePanelUI _removePanelUI;
         [SerializeField] private TMP_Text _textPacakgeTitle;
         [SerializeField] private TMP_Text _textCardsInfo;
-        [SerializeField] TMP_InputField _inputFieldSearch;
+        [SerializeField] private TMP_InputField _inputFieldSearch;
         [SerializeField] private CustomToggle _selectAllToggle;
         [SerializeField] string _packageId;
-        [SerializeField] CanvasGroup _canvasGroup;
-        [SerializeField, InlineEditor] ChallengesMenuModel _model;
-        [SerializeField] Transform _challengesParent;
-        [SerializeField] List<ChallengeUi> _challengesUi;
+        [SerializeField] private CanvasGroup _canvasGroup;
+        [SerializeField, InlineEditor] private ChallengesMenuModel _model;
+        [SerializeField] private Transform _challengesParent;
+        [SerializeField] private List<ChallengeUi> _challengesUi;
         public Action OnClose { get; set; }
         private int _challengeCount;
 
@@ -52,6 +53,18 @@ namespace GreenTomato.General
         {
             _currentSelectedCardsManager.onSelectedCardCountChange += OnSelectedCardsCountChange;
             _addRandomChallengesUi.OnRandomChallengesAdded += OnRandomChallengesAdded;
+            _removePanelUI.OnRemove += OnRemovePanelRemove;
+        }
+
+        private void OnRemovePanelRemove((bool isPackge, string id) info)
+        {
+            if (info.isPackge)
+            {
+                Close();
+                return;
+            }
+
+            Initialise();
         }
 
         private void OnRandomChallengesAdded(string packageId)
@@ -63,12 +76,14 @@ namespace GreenTomato.General
         {
             _currentSelectedCardsManager.onSelectedCardCountChange -= OnSelectedCardsCountChange;
             _addRandomChallengesUi.OnRandomChallengesAdded -= OnRandomChallengesAdded;
+            _removePanelUI.OnRemove -= OnRemovePanelRemove;
         }
+
 
         private void OnEnable()
         {
             _selectAllToggle.OnToggle += OnSelectAllToggle;
-            _addChallengeUI.OnChallengeAdded+= OnChallengeAdded;
+            _addChallengeUI.OnChallengeAdded += OnChallengeAdded;
         }
 
         private void OnSelectedCardsCountChange(int cardsCount)
@@ -85,13 +100,12 @@ namespace GreenTomato.General
         private void OnSelectAllToggle(bool isOn)
         {
             _challengesUi.ForEach(c => { c.OnToggle(isOn); });
-            
         }
 
         private void OnDisable()
         {
             _selectAllToggle.OnToggle -= OnSelectAllToggle;
-            _addChallengeUI.OnChallengeAdded-= OnChallengeAdded;
+            _addChallengeUI.OnChallengeAdded -= OnChallengeAdded;
         }
 
         private void OnChallengeAdded(string challengeId)
@@ -126,6 +140,7 @@ namespace GreenTomato.General
         {
             _addRandomChallengesUi.Open(_packageId);
         }
+
         public async void Open(string packageId)
         {
             gameObject.SetActive(true);
@@ -169,9 +184,14 @@ namespace GreenTomato.General
             foreach (var challenge in challenges)
             {
                 var challengeUi = Instantiate(challengeUiPrefab, _challengesParent);
-                challengeUi.Initialise(challenge, _currentSelectedCardsManager);
+                challengeUi.Initialise(challenge, _currentSelectedCardsManager, _removePanelUI);
                 _challengesUi.Add(challengeUi);
             }
+        }
+
+        public void OnDeletePackageClick()
+        {
+            _removePanelUI.Open(true, _packageId);
         }
 
         public void OnCreateCustomChallengeClick()

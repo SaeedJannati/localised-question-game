@@ -11,6 +11,7 @@ public class MainSceneMonoInstaller : MonoInstaller
     [SerializeField] private ChallengesMenu _challengesMenu;
     [SerializeField] private AddChallengeUI _addChallengeUI;
     [SerializeField] private AddRandomChallengesUi _addRandomChallengesUi;
+    [SerializeField] private RemovePanelUI _removePanelUI;
     public override void InstallBindings()
     {
         Container.Bind<ICurrentSelectedCardsManager>().FromInstance(_currentSelectedCardsManager).AsSingle();
@@ -18,5 +19,6 @@ public class MainSceneMonoInstaller : MonoInstaller
         Container.Bind<ChallengesMenu>().FromInstance(_challengesMenu).AsSingle();
         Container.Bind<AddChallengeUI>().FromInstance(_addChallengeUI).AsSingle();
         Container.Bind<AddRandomChallengesUi>().FromInstance(_addRandomChallengesUi).AsSingle();
+        Container.Bind<RemovePanelUI>().FromInstance(_removePanelUI).AsSingle();
     }
 }
