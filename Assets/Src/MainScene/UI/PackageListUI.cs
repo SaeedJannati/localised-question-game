@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using GreenTomato.Data;
 using GreenTomato.General;
 using GreenTomato.LocalConfig;
@@ -22,11 +23,11 @@ namespace Src.MainScene.UI
         [Inject] private AddressableLoader _addressableLoader;
         [Inject]private ICurrentSelectedCardsManager _currentSelectedCardsManager;
         [Inject]private AddPackageUI _addPackageUI;
-
         private void Start()
         {
             FillPackages();
             _addPackageUI.OnPackageAdded += OnNewPackageAdded;
+            _challengesMenu.OnClose+=OnChallengesMenuClosed;
         }
         public void OnAddPackageButtonClicked()
         {
@@ -35,6 +36,12 @@ namespace Src.MainScene.UI
         private void OnDisable()
         {
             _addPackageUI.OnPackageAdded -= OnNewPackageAdded;
+            _challengesMenu.OnClose-=OnChallengesMenuClosed;
+        }
+
+        private void OnChallengesMenuClosed()
+        {
+            FillPackages();
         }
 
         private void OnNewPackageAdded(string packageId)
@@ -56,7 +63,8 @@ namespace Src.MainScene.UI
                 return;
             var chosenLanguage = LocalConfigManager.LoadPlayerConfig().ChosenLanguage;
             var languageId = _languageRepository.GetLanguageIdByShortName(chosenLanguage);
-            var packages = _packageRepository.GetAllPackages(languageId);
+            var randomPackageId= _packageRepository.GetRandomPackageId();
+            var packages = _packageRepository.GetAllPackages(languageId).Where(p=>p.Id!=randomPackageId).ToList();
             foreach (var pack in packages)
             {
                 var cardsCount = _packageRepository.GetChallengeCount(pack.Id);

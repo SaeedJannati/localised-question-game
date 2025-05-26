@@ -19,6 +19,8 @@ namespace Src.MainScene.CurrentSelectedCardsManagers
 
         public void AddChallenge(SelectedChallenge challenge)
         {
+            if(HasChallenge(challenge.challengeId))
+                return;
             _selectedChallenges.Add(challenge);
             onSelectedCardCountChange?.Invoke(_selectedChallenges.Count);
         }

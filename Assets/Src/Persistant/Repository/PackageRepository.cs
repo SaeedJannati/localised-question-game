@@ -62,6 +62,12 @@ namespace GreenTomato.Data
                                         limit 1;", languageId, id).FirstOrDefault();
         }
 
+        public string GetRandomPackageId()
+        {
+            return _dataService.Connection.ExecuteScalar<string>(
+                "SELECT Id FROM Package WHERE Name = 'Random Package' LIMIT 1;");
+        }
+
         public void DeletePackage(string id)
         {
             GtLogger.Log($"Id:{id}");

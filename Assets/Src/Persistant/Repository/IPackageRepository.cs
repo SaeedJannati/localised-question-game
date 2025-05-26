@@ -8,6 +8,7 @@ namespace GreenTomato.Data
         Package UpdatePackage(Package package);
         List<PackageDto> GetAllPackages(int languageId);
         PackageDto GetPackage(string id,int languageId);
+        string GetRandomPackageId();
         void DeletePackage(string id);
         bool PackageExists(string id);
         void UpdateLocalisedPackage(PackageLocalisation packageLocalisation);

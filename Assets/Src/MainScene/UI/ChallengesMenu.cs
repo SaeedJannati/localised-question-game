@@ -23,6 +23,7 @@ namespace GreenTomato.General
         [Inject] AddressableLoader _addressableLoader;
         [Inject] ICurrentSelectedCardsManager _currentSelectedCardsManager;
         [Inject] AddChallengeUI _addChallengeUI;
+        [Inject] private AddRandomChallengesUi _addRandomChallengesUi;
         [SerializeField] private TMP_Text _textPacakgeTitle;
         [SerializeField] private TMP_Text _textCardsInfo;
         [SerializeField] TMP_InputField _inputFieldSearch;
@@ -32,6 +33,7 @@ namespace GreenTomato.General
         [SerializeField, InlineEditor] ChallengesMenuModel _model;
         [SerializeField] Transform _challengesParent;
         [SerializeField] List<ChallengeUi> _challengesUi;
+        public Action OnClose { get; set; }
         private int _challengeCount;
 
         public void Initialise()
@@ -49,11 +51,18 @@ namespace GreenTomato.General
         private void Start()
         {
             _currentSelectedCardsManager.onSelectedCardCountChange += OnSelectedCardsCountChange;
+            _addRandomChallengesUi.OnRandomChallengesAdded += OnRandomChallengesAdded;
+        }
+
+        private void OnRandomChallengesAdded(string packageId)
+        {
+            Initialise();
         }
 
         private void OnDestroy()
         {
             _currentSelectedCardsManager.onSelectedCardCountChange -= OnSelectedCardsCountChange;
+            _addRandomChallengesUi.OnRandomChallengesAdded -= OnRandomChallengesAdded;
         }
 
         private void OnEnable()
@@ -113,6 +122,10 @@ namespace GreenTomato.General
             FillChallenges(challenges);
         }
 
+        public void OnRandomButtonClick()
+        {
+            _addRandomChallengesUi.Open(_packageId);
+        }
         public async void Open(string packageId)
         {
             gameObject.SetActive(true);
@@ -124,6 +137,7 @@ namespace GreenTomato.General
         public async void Close()
         {
             ClearChallenges();
+            OnClose?.Invoke();
             await Fade(false);
             gameObject.SetActive(false);
         }
